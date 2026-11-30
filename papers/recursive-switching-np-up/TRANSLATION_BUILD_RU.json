@@ -1,0 +1,19 @@
+{
+  "version": "6.1",
+  "language": "ru",
+  "translation_of": "recursive_switching_np_up_en.tex",
+  "english_source_sha256": "76a80f6a395b9fea5889cb6535cd5d4cf69154782f0277a1e7f3b0e81c3f8ae1",
+  "pdf_pages": 28,
+  "display_math_blocks_checked": 56,
+  "labels_checked": 58,
+  "reference_sequences_equal": true,
+  "verbatim_and_bibliography_exact": true,
+  "pdf_compiler": "LuaLaTeX",
+  "build_errors": 0,
+  "build_warnings": 0,
+  "lean_recompiled": false,
+  "translation_sha256": {
+    "recursive_switching_np_up_ru.pdf": "eca742e646a229907161dd92cdec0593cb21c584e42e6d0ac7f8f838142d5e67",
+    "recursive_switching_np_up_ru.tex": "719954b7f075892c556d4094ea3a690455517a863e1b2962d08eadcacfef240e"
+  }
+}

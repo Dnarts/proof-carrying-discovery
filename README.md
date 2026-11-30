@@ -41,7 +41,7 @@ Evidence-scoped program discovery, finite model-class refutation, controlled rep
 
 One oracle simultaneously satisfies NP^A = UP^A and admits a unary second-level language outside every fixed-prime modular counting class. The separation is relativized.
 
-[**Read the English preprint v6.1 (PDF, 25 pages)**](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [LaTeX](papers/recursive-switching-np-up/recursive_switching_np_up_en.tex) · [Full release and replay instructions](papers/recursive-switching-np-up/)
+[**English preprint v6.1 (PDF, 25 pages)**](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [**Русский перевод v6.1 (PDF, 28 страниц)**](papers/recursive-switching-np-up/recursive_switching_np_up_ru.pdf) · [English TeX](papers/recursive-switching-np-up/recursive_switching_np_up_en.tex) · [Русский TeX](papers/recursive-switching-np-up/recursive_switching_np_up_ru.tex) · [Full release and replay instructions](papers/recursive-switching-np-up/)
 
 **Verification:** [Cumulative Lean 4.36.0 source](papers/recursive-switching-np-up/verification/cycle18/GlobalSingletonEncoding.lean) · [Recorded status](papers/recursive-switching-np-up/verification/cycle18/LEAN_STATUS.json) · [Kernel log](papers/recursive-switching-np-up/verification/cycle18/LEAN_VERIFICATION.log) · [Final audit](papers/recursive-switching-np-up/verification/FINAL_AUDIT_EN.md).
 
@@ -158,7 +158,7 @@ Cite the **specific preprint and source commit** supporting each claim: [Meta-Sy
 
 Один оракул с NP^A = UP^A и унарным языком второго уровня, не принадлежащим ни одному классу модульного подсчёта с фиксированным простым модулем. Результат релятивизирован; он не доказывает обычное NP = UP.
 
-[**Актуальный английский препринт v6.1 (PDF, 25 страниц)**](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [TeX](papers/recursive-switching-np-up/recursive_switching_np_up_en.tex) · [Полный пакет и инструкция проверки](papers/recursive-switching-np-up/) · [Ядро Lean](papers/recursive-switching-np-up/verification/cycle18/GlobalSingletonEncoding.lean) · [Итоговый аудит](papers/recursive-switching-np-up/verification/FINAL_AUDIT_EN.md).
+[**Читать русский препринт v6.1 (PDF, 28 страниц)**](papers/recursive-switching-np-up/recursive_switching_np_up_ru.pdf) · [Русский TeX](papers/recursive-switching-np-up/recursive_switching_np_up_ru.tex) · [English PDF (25 pages)](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [English TeX](papers/recursive-switching-np-up/recursive_switching_np_up_en.tex) · [Полный пакет и инструкция проверки](papers/recursive-switching-np-up/) · [Ядро Lean](papers/recursive-switching-np-up/verification/cycle18/GlobalSingletonEncoding.lean) · [Итоговый аудит](papers/recursive-switching-np-up/verification/FINAL_AUDIT_EN.md).
 
 В архиве G9c зафиксированы 1093 аудированные декларации, 28 наборов Python-тестов и 6 дополнительных проверок Lean. Реализация интерфейсов стандартных машин и алгебраические следствия остаются аналитическими.
 
@@ -226,7 +226,7 @@ Cite the **specific preprint and source commit** supporting each claim: [Meta-Sy
 
 # 中文简介
 
-**递归转换与 NP = UP 条件下的模计数预言机分离（v6.1，2026 年 11 月 30 日）** · [English preprint (PDF)](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [TeX](papers/recursive-switching-np-up/recursive_switching_np_up_en.tex) · [完整材料与验证说明](papers/recursive-switching-np-up/) · [Lean 源码](papers/recursive-switching-np-up/verification/cycle18/GlobalSingletonEncoding.lean) · [审计报告](papers/recursive-switching-np-up/verification/FINAL_AUDIT_EN.md)
+**递归转换与 NP = UP 条件下的模计数预言机分离（v6.1，2026 年 11 月 30 日）** · [English preprint (PDF)](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [Русский PDF](papers/recursive-switching-np-up/recursive_switching_np_up_ru.pdf) · [English TeX](papers/recursive-switching-np-up/recursive_switching_np_up_en.tex) · [Русский TeX](papers/recursive-switching-np-up/recursive_switching_np_up_ru.tex) · [完整材料与验证说明](papers/recursive-switching-np-up/) · [Lean 源码](papers/recursive-switching-np-up/verification/cycle18/GlobalSingletonEncoding.lean) · [审计报告](papers/recursive-switching-np-up/verification/FINAL_AUDIT_EN.md)
 
 本结果是预言机相对化分离，并非非相对化 NP = UP 的证明。G9c 的记录包括 1,093 个已审计声明；标准机器的实现接口与代数推论为解析证明。
 

@@ -1,8 +1,8 @@
 # Recursive Switching and Modular Oracle Separations under NP = UP
 
-**Aleksandr Strand · English preprint v6.1 · 30 November 2026**
+**Aleksandr Strand · Preprint v6.1 · 30 November 2026 · English original and full Russian translation**
 
-[**Read the preprint (PDF, 25 pages)**](recursive_switching_np_up_en.pdf)
+[**Читать русский препринт (PDF, 28 страниц)**](recursive_switching_np_up_ru.pdf) · [**Read the English preprint (PDF, 25 pages)**](recursive_switching_np_up_en.pdf)
 
 ## Main result
 
@@ -14,8 +14,9 @@ The work concerns relativized complexity classes. It does **not** prove unrelati
 
 | Material | Current version |
 |---|---|
-| [Preprint PDF](recursive_switching_np_up_en.pdf) | v6.1, 25 pages |
-| [LaTeX source](recursive_switching_np_up_en.tex) | v6.1 |
+| [English PDF](recursive_switching_np_up_en.pdf) · [English TeX](recursive_switching_np_up_en.tex) | v6.1, 25 pages (canonical original) |
+| [Русский PDF](recursive_switching_np_up_ru.pdf) · [Русский TeX](recursive_switching_np_up_ru.tex) | v6.1, 28 pages (full translation) |
+| [Russian translation build report](TRANSLATION_BUILD_RU.json) | 56 displayed formula blocks and 58 labels checked; LuaLaTeX |
 | [Cumulative Lean source](verification/cycle18/GlobalSingletonEncoding.lean) | G9c, Lean 4.36.0 |
 | [Verification status](verification/cycle18/LEAN_STATUS.json) · [Kernel log](verification/cycle18/LEAN_VERIFICATION.log) · [Replay report](verification/VERIFICATION.md) | Recorded Linux replay: 1,093 declarations, 28 Python suites, 6 additional controls; no errors, warnings, `sorryAx`, or `Classical.choice` |
 | [Semantic audit](verification/cycle18/ANALYTIC_AUDIT_18.md) | G9c |
@@ -26,7 +27,7 @@ The Lean kernel verifies the concrete operational separation and the composition
 
 ## Complete release and reproduction
 
-The complete current ZIP is preserved **byte for byte** in 14 binary segments under `verification/bundle_parts/`, rather than in a single large Git blob. The readable files above are also available directly. The ZIP includes the original G9c archive with its full ancestry, original and repaired logs, patches, independent tests, and replay tools, and the G10 audit.
+The frozen English submission ZIP is preserved **byte for byte** in 14 binary segments under `verification/bundle_parts/`, rather than in a single large Git blob. The readable files above are also available directly. The Russian v6.1 translation is provided separately in this directory; it is not included in the frozen English submission ZIP and does not modify its proof evidence or manifest. The ZIP includes the original G9c archive with its full ancestry, original and repaired logs, patches, independent tests, and replay tools, and the G10 audit.
 
 From this directory in a repository checkout, reconstruct the full release with Python 3 (standard library only):
 
@@ -57,4 +58,4 @@ Expected success marker: `G9C_SEMANTIC_TRANSPORT_KERNEL_PASS`. The directly brow
 
 ## Version policy
 
-v6.1 supersedes previous manuscripts. Earlier translations, popular explanations and superseded verification bundles are removed from the current directory, but remain available through Git history. This release contains only the current English research and its evidence. The Zenodo record has not been updated as part of this GitHub revision.
+v6.1 supersedes previous manuscripts. Earlier translations, popular explanations and superseded verification bundles are removed from the current directory, but remain available through Git history. The current English research and its full v6.1 Russian translation share the same frozen G9c evidence. The Russian PDF was compiled with LuaLaTeX; the bibliography, literal Lean signatures, theorem numbering and mathematical formulas are preserved, with translated prose and mathematical text labels. No historical translation or popular explanation has been restored. The Zenodo record has not been updated as part of this GitHub revision.
