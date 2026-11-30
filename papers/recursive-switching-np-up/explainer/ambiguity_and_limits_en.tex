@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage[english]{babel}
+\selectlanguage{english}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array,ragged2e}
+\usepackage{enumitem,xcolor,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{202B36}
+\definecolor{accent}{HTML}{234E5B}
+\definecolor{muted}{HTML}{53646D}
+\definecolor{light}{HTML}{E7EFF0}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={When Uniqueness Is Not Enough},pdfauthor={Aleksandr Strand},pdfsubject={Popular-science companion to Recursive Switching v6.1}}
+\color{ink}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\titleformat{\section}{\Large\sffamily\bfseries\color{accent}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{3pt}
+\setlist{nosep,leftmargin=*,topsep=4pt}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted} WHEN UNIQUENESS IS NOT ENOUGH}
+\fancyhead[R]{\footnotesize\sffamily\color{muted} Recursive Switching / v6.1}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\UP}{\mathsf{UP}}
+\newcommand{\Pcl}{\mathsf P}
+\newcommand{\Modp}{\operatorname{Mod}_p\mathsf P}
+\newcommand{\Ltarget}{\mathcal L_A}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\keyidea}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\color{accent}\rule{\linewidth}{0.45pt}\par\smallskip\sffamily\bfseries #1\par\smallskip\rule{\linewidth}{0.45pt}\end{minipage}\par\smallskip}
+\newcommand{\source}[1]{\par\noindent{\footnotesize\color{muted} #1}\par}
+\begin{document}
+\selectlanguage{english}
+\thispagestyle{empty}
+\noindent{\small\sffamily\color{accent}\textbf{POPULAR-SCIENCE PREPRINT}\hfill 30 November 2026}\par
+\vspace{12pt}
+{\fontsize{29}{34}\selectfont\bfseries When Uniqueness\par Is Not Enough\par}
+\vspace{7pt}
+{\large\sffamily\color{accent} From the limits of computation to architectures\par that can change how they acquire knowledge\par}
+\vspace{13pt}
+{\normalsize Aleksandr Strand\par}
+{\small\color{muted} Independent researcher\par
+A popular-science companion to \textit{Recursive Switching and Modular Oracle Separations under NP = UP}, version 6.1\par}
+\vspace{9pt}
+\noindent\textbf{Abstract.} We often associate computational complexity with a vast number of alternatives: remove ambiguity, and perhaps the difficulty itself will disappear. The study of recursive switching lemmas shows the limits of that intuition. In a specially constructed oracle model, all problems in NP admit unambiguous verification, yet there is a problem at the next level that no polynomial-time modular-counting machine with any fixed prime modulus can solve. Changing the arithmetic of access or adding suitable randomness can nevertheless overcome the barrier in specified algebraic models. This article explains the result, how its proof works, and where its claims end. It separately develops architectural hypotheses: how to distinguish a shortage of computation from the limits of a representation, preserve essential properties when changing methods, accumulate verified operations, and use identified obstacles to justify a system's next move. These hypotheses are not theorems about artificial intelligence and require independent testing.
+
+\noindent{\small\textbf{Keywords:} ambiguity, computational complexity, oracles, invariants, recursive computation, architectures for inquiry, verification.}
+\vspace{5pt}
+\Needspace{6\baselineskip}
+\section{Two different sources of difficulty}
+Imagine an archive containing billions of files. Every authentic document comes with something that can establish its authenticity. Suppose we create a perfect certification system: however many forms of evidence existed before, every authentic document now has exactly one official way to verify it. We no longer have to choose among certificates. That does not make it easy to find a department with no documents at all. Now we must establish not the presence of one piece of evidence, but the absence of an entire class of evidence.
+
+This distinction motivates the study. Having a unique certificate for a fact is not the same as being able to establish the fact. And being able to verify facts at one level is not the same as being able to reason freely about collections of those facts.
+
+The mathematical result does more than draw a verbal distinction. It constructs a model in which one kind of difficulty is removed and the other survives as a provable computational barrier.
+
+\Needspace{6\baselineskip}
+\section{How the mathematical experiment works}
+\Needspace{4\baselineskip}
+\subsection{What P, NP, and UP mean}
+In complexity theory, we care not only about whether an answer can be found, but also about how the cost grows with the size of the input. Polynomial time means that the cost is bounded by a fixed power of the input size, up to constant factors. It is a mathematical notion of efficiency, not a promise that every such computation will be fast in practice.
+
+P consists of problems that can be decided in polynomial time. NP consists of problems whose yes-instances have a short certificate that can be checked efficiently. For a satisfiable Boolean formula, for example, a certificate can simply list the variable values that make the formula true. That assignment can be checked in polynomial time. We do not know whether there is an equally efficient general method for deciding satisfiability.
+
+UP imposes an extra requirement: the nondeterministic machine has exactly one accepting path on each yes-instance and none on a no-instance. The paths are those of a specially chosen verifier; they need not correspond one-to-one to the natural solutions of the original problem. A formula could still have thousands of satisfying assignments even if a different, unambiguous way of verifying its satisfiability were someday found.
+
+The equality NP = UP would mean that verification can be made unambiguous for every NP problem. It would not give us a fast way to find the unique certificate. Nor would it by itself settle whether P = NP. These are separate questions.
+
+\Needspace{4\baselineskip}
+\subsection{Why use an oracle?}
+To investigate the logical relationships between computational capabilities, mathematicians construct hypothetical computational worlds. In such a world, an algorithm can use its ordinary operations and also consult a shared black box. The box receives a binary string and returns one bit. It is called an oracle and denoted by $A$. We can choose how the oracle works, but the machines we compare all use the same $A$. Writing a query and carrying out all other operations still count toward the time bound.
+
+In our experiment, each code for a bounded acceptance problem has exactly one marked cell in the oracle if at least one computation path accepts. If none accepts, there is no marked cell. The code includes the machine index, the input, and a time bound. To avoid a circular dependency, an answer stored for a longer code is determined by computations that query only shorter strings.
+
+This is the GI$_1$ condition, the unique-witness invariant. It applies to designated strings of even length. Other parts of the oracle give us room to build the barrier. This is neither an ordinary database nor a new service available to a computer. The cost of constructing the whole oracle does not count against the polynomial budget of a machine that queries it. That is why the proof is relativized.
+
+\source{Mathematical basis: [1], §2. The underlying idea of acyclic unique-witness coding has precedents, including [2].}
+
+\Needspace{6\baselineskip}
+\section{One table, two levels of knowledge}
+At a free odd length we consider a square table with $2^m$ rows and $2^m$ columns. In constructing a finite family of admissible worlds, we allow at most one marker in each row. We then ask: \emph{is at least one row completely empty?}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.52cm,y=.48cm]
+\foreach \r in {0,...,4}{\foreach \c in {0,...,8}{\draw[muted!30,fill=white,rounded corners=.6pt] (\c,-\r) rectangle ++(.86,-.83);}}
+\foreach \r/\c in {0/2,1/7,2/0,4/5}{\fill[accent,rounded corners=.7pt] (\c+.20,-\r-.20) rectangle ++(.46,-.43);}
+\draw[accent,very thick,rounded corners=2pt] (-.09,-2.91) rectangle (8.96,-3.90);
+\node[anchor=west,font=\small\sffamily,text=accent] at (9.3,-3.4){empty row};
+\node[anchor=west,font=\footnotesize\sffamily,text=muted] at (9.3,-1.48){unique};
+\node[anchor=west,font=\footnotesize\sffamily,text=muted] at (9.3,-1.92){marker};
+\draw[-{Latex[length=2mm]},muted] (9.1,-1.48) -- (7.75,-1.42);
+\end{tikzpicture}\par
+{\footnotesize\color{muted} Fig. 1. A small-scale illustration of the target problem. The dimensions grow exponentially in the proof. At most one marker per row in the odd-length slice is a property of the construction, not part of the problem's definition for all oracles.}\par
+\end{minipage}
+\end{center}
+
+One address suffices to establish that a marker is present. Its absence, however, means that the test must find no marker in any column. There are two nested questions: \emph{is there} a row such that \emph{for every} column the answer is zero? That structure places the target language at the second existential level of the polynomial hierarchy, denoted by $\Sigma_2^{\mathsf P,A}$.
+
+Now give the opposing machine considerably more power than a sequential inspection of cells. Let it branch, query the oracle, use its answers to choose further queries, and finally test whether the number of accepting computations is divisible by a fixed prime $p$; it accepts when the remainder is nonzero. This is the $\Modp^A$ model.
+
+Modulo 3, for example, zero and three accepting paths give the same remainder. But if the number of accepting paths is always either zero or one, the modular rule distinguishes the two cases perfectly. Thus, when NP$^A$ = UP$^A$, every NP$^A$ problem belongs to each of these modular classes. The known closure properties of prime-modulus counting also let it absorb polynomial-length adaptive sequences of queries to NP$^A$ problems.
+
+Can the machine now reliably recognize the presence of an empty row? The example of equal remainders proves nothing by itself: a clever machine might count more elaborate computational events rather than markers. The proof must rule out every permitted way of designing such a machine, including using auxiliary information stored in the oracle's even-length strings. That is what recursive switching does.
+
+\Needspace{10\baselineskip}
+\section{Changing the space of worlds instead of seeking a stronger algorithm}
+\Needspace{4\baselineskip}
+\subsection{A transformation that preserves what matters}
+When studying a difficult problem, we usually fix its conditions and look for a solution. Here we go in the opposite direction. We construct a family of worlds in which the conditions behind the barrier are preserved, but the opposing computation becomes simple enough to analyze precisely.
+
+We fix a marker in some rows. In others we leave a choice between a single marker and an empty row. One bit then controls each such row. Marker locations and free rows are chosen according to a specified finite probability law. Later, any additional free coordinates may be fixed only in the ``marker present'' state. This keeps a world with no empty rows admissible after every step.
+
+Imagine an observer interested in one specific computable property of the table. After a restriction, that property may become much simpler: a small number of queries to the remaining free coordinates now determines its value. A switching lemma gives a quantitative bound on how often this simplification succeeds. It does not say that arbitrary reductions of information are useful. It applies to specified choices of restrictions that preserve the required invariants.
+
+\Needspace{4\baselineskip}
+\subsection{Why the same trick cannot simply be repeated}
+Our oracle contains a tower of dependent codes. A cell in an upper layer can report the outcome of a computation that itself uses lower cells. Blindly fixing a random row in an upper layer could violate GI$_1$: if its computation accepts, we cannot arbitrarily erase its sole marker. Moreover, positive information already revealed can guide the search for other, still-hidden markers.
+
+We therefore need to keep track of facts already revealed. The proof remembers the actual markers found so far. When analyzing a formula, it distinguishes markers exposed by positive conditions from markers first discovered because they blocked a new attempt. It stores both their values and their different roles in the search. This makes it possible to prove that certain sequences of successful discoveries of hidden markers can be replayed under partial disclosure. Their probability can then be bounded with adaptivity taken into account, rather than by multiplying unconditional probabilities.
+
+Recursion here means proceeding through the dependency layers in a specified way. Queries at one layer are turned into a family of tasks at a lower layer. An explicit finite budget accounts in advance for every possible state of the relevant memory. Simplified lower-layer decision trees become operations from which the next layer's trees are built. Negative conditions do not force us to unfold the entire structure down to its original bits without a bound.
+
+\keyidea{Recursive switching gives us a simple description of computations on one common space of admissible variations without erasing the very phenomenon we want to study.}
+
+\Needspace{4\baselineskip}
+\subsection{Why a single shared outcome matters}
+There is a subtle logical trap. Suppose we prove that sometimes all the computations simplify. Separately, suppose we prove that sometimes many free rows survive. These two statements alone do not produce a world in which both happen.
+
+The proof meets this obligation explicitly. Each level uses the actual probability law of the construction, including outcomes where the procedure fails. The probability of simplification and the distribution of the surviving coordinates refer to the same law. We do not assume that choices independent before selection are still independent among the successful cases. The bounds establish that there is one admissible outcome with both properties.
+
+The order of quantifiers matters as well. The restriction law is fixed in advance, and for each admissible finite family of formulas there is a high probability that all members simplify together. That does not mean one randomly chosen outcome works for all imaginable families at once. When we apply the result to a modular machine, we first take the specific family of all oracle bits it can reach, and then choose a common successful outcome for that family.
+
+\source{Basis: [1], §3--§5; the exact joint bound and its verification are given by \texttt{g4e\_dense\_joint\_witness}.}
+
+\Needspace{6\baselineskip}
+\section{How to prove that an entire class of machines fails}
+After transforming the table, we have $R$ free coordinates. A value of 1 in a coordinate removes its row's marker. Recognizing an empty row has become the simple OR function: it is 1 if at least one free coordinate is 1. But all the oracle bits accessible to the machine have already been represented by bounded-depth decision trees.
+
+An algebraic detector now comes into play. For each function of the free coordinates, we sum its values with a plus sign when the number of 1s is even and a minus sign when it is odd. On two coordinates it looks like this:
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+First & Second & Sign & Function of the first coordinate & OR\\
+\midrule
+0 & 0 & $+$ & 0 & 0\\
+0 & 1 & $-$ & 0 & 1\\
+1 & 0 & $-$ & 1 & 1\\
+1 & 1 & $+$ & 1 & 1\\
+\midrule
+\multicolumn{3}{@{}l}{Alternating sum} & $0$ & $-1$\\
+\bottomrule
+\end{tabular}\par
+{\footnotesize\color{muted} Table 1. A function insensitive to at least one coordinate vanishes under this summation.}\par
+\end{minipage}
+\end{center}
+
+If the function is independent of even one coordinate, its values cancel in pairs. The same holds for a sum of terms each missing at least one coordinate, even if different terms miss different coordinates. OR gives a different result: $-1$. That value is nonzero modulo every integer greater than one.
+
+The modular machine's accepting-path count can be decomposed into a sum of conditions for individual accepting traces. With a time bound and shallow decision trees for accessible bits, each term depends on only a bounded number of free coordinates. Fermat’s little theorem supplies an indicator for a nonzero remainder modulo a prime $p$: raise the count to the power $p-1$ and reduce modulo $p$. Even after that product is formed, its terms remain sufficiently local if the number of free coordinates strictly exceeds the resulting degree bound.
+
+The machine and the target function thus give incompatible values under the same alternating functional: zero versus minus one. They cannot agree in every admissible world. The machine must fail in at least one of them.
+
+This is not just an observation that a particular heuristic fails. After an admissible transformation, representations of computations throughout the class have a structural property that the target function does not. The barrier has become amenable to mathematical verification.
+
+\Needspace{6\baselineskip}
+\section{From a finite failure to one infinite world}
+\Needspace{4\baselineskip}
+\subsection{Do the required parameters actually exist?}
+The previous step needs a strict inequality between the number of free coordinates and the maximum degree of the computation. But recursive restrictions reduce freedom, and accounting for all possible memory states makes the required budget grow. We cannot simply assume that the two quantities will come out in our favor.
+
+Cycles G6--G8 give explicit integer bounds that satisfy all the conditions simultaneously. The verified construction deliberately uses a very large size schedule, sufficient for an existence proof. It is not an algorithm for rapidly constructing a separating table. Sharper asymptotic estimates for a short tower are derived separately, by analytic arguments, in the main preprint. They are not claimed for the formal G8 schedule.
+
+\Needspace{4\baselineskip}
+\subsection{How to preserve failures already found}
+For every fixed machine we can now construct a finite barrier. But giving each machine a different oracle would not prove the main result. We need one world in which all the machines fail.
+
+Machines with finite descriptions, prime moduli, and polynomial clock bounds can all be enumerated. At each step we pick a sufficiently distant new region, build a counterexample for the next case, and freeze the finite oracle answers on which it depends. The next step must preserve all previously frozen answers and the uniqueness condition. Eventually each finite string has a stable value, and earlier failures do not disappear. Revisiting every case at increasingly late stages yields failures on arbitrarily large inputs.
+
+The finite extension is selected by explicitly searching for the first suitable object. Such an object is proved to exist, so no arbitrary infinite choices need to be assumed. The search may still be astronomically expensive. Logical constructivity and polynomial-time efficiency are different properties.
+
+\Needspace{4\baselineskip}
+\subsection{What machine checking contributes}
+The completed G9c kernel verifies more than a combination of previously stated lemmas. Within a concrete operational model it establishes an end-to-end claim: a single compatible oracle exists with the required class equality and the separation for all prime moduli at once. It discharges the numeric side conditions, checks that prime moduli meet the arithmetic requirements, and ensures preservation of multiplicity under compilation.
+
+That last point is especially revealing. If three computational branches arrive at one configuration, they cannot be collapsed into one branch just because their subsequent state is the same. Modulo 3, three and one give different verdicts. The semantic transfer must therefore preserve the exact number of accepting paths, not merely the answer “yes.” Lean checks the formal composition of those interfaces. Their realization for ordinary multitape Turing machines, and the construction of a standard unambiguous verifier, are given analytically.
+
+The log of the reproducible Linux run records 1,093 declarations checked in Lean 4.36.0, 28 Python test suites, and six additional Lean checks. It reports no errors, warnings, or dependencies on \texttt{sorryAx} or \texttt{Classical.choice}; permitted dependencies include \texttt{propext} and \texttt{Quot.sound}. These figures are evidence about a specific formal result, not a count of independent discoveries. Not every section of the manuscript has been reduced to formal theorems. Lean was not rerun in the preparation of this companion.
+
+\source{Basis: [1], §6--§9 and Appendix A; [3], final G9c verification log.}
+
+\Needspace{6\baselineskip}
+\section{What exactly has been established}
+\keyidea{Unambiguous verification for all NP problems is compatible with a barrier at the next level that no fixed-prime modular computation can overcome.}
+
+Here is the result in compact form:
+\[
+ \exists A:\quad \NP^A=\UP^A,\qquad
+ \Ltarget\in\Sigma_2^{\mathsf P,A}
+ \setminus\bigcup_{p\ \text{prime}}\Modp^A.
+\]
+One oracle and one unary problem construction work against all fixed prime moduli, rather than using a different oracle for each. Quantifying over the primes does not let a single machine combine several moduli at once. That stronger claim is not proved.
+
+The result also implies the strict separation
+\[
+ \Delta_2^{\mathsf P,A}\subsetneq\Sigma_2^{\mathsf P,A}.
+\]
+The left-hand side means deterministic polynomial-time computation with the ability to query NP$^A$ problems, including adaptive sequences of queries. Even that access does not reach the full expressive power of the second existential level. This is more precise than merely saying that the higher-level problems are “harder” than the lower-level ones.
+
+Finally, in the specific space of oracles satisfying GI$_1$ for the chosen enumeration of machines, the separating oracles form a dense $G_\delta$ set. In particular, every compatible finite history of answers extends to a separating world. The barrier does not require a single handpicked starting configuration. This is a topological statement, not a probability-one claim or a statement about all other enumerations.
+
+\Needspace{4\baselineskip}
+\subsection{Why this matters}
+The theorem establishes the compatibility of two properties one might have thought incompatible: uniqueness of verification does not eliminate this computational limitation. “Remove ambiguity and all difficulty disappears” can no longer serve as a universal principle across oracle worlds. Nonrelativizing arguments that exploit the special structure of ordinary computation remain possible.
+
+The existence of an oracle with NP$^A$ = UP$^A$ is not new. The proposed contribution is the mechanism of recursive restrictions that preserve the required properties, and the separation of the second level from every individual fixed-prime modular class under the same uniqueness condition. The priority of that contribution still requires an independent literature review and peer review.
+
+\Needspace{6\baselineskip}
+\section{When greater power does not change the mode of access}
+A second thread of the work concerns algebraic ways of observing the oracle. An ordinary oracle returns a single bit, whereas an algebraic extension lets us query the function outside the Boolean cube. Its answer is an element of a finite field. A single query can reflect information about many Boolean inputs at once, but the operations on its answer still follow the arithmetic of the chosen field.
+
+The characteristic of a finite field is the number of copies of one that must be added to make zero. In characteristic 3, for instance, three ones add up to zero. We can make the field much larger without changing its characteristic. There will be more elements and more ways to represent things, but the arithmetic of repeated addition of one remains the same.
+
+The main preprint proves analytically that deterministic polynomial-time access to the separating oracle's multilinear extension does not solve the target problem when the field characteristic is fixed. This holds even when the extension degree is allowed to grow. The exact conditions matter: fields and queries must have polynomial-size descriptions, and their arithmetic must be efficiently implementable. The result is not about all conceivable forms of algebraic access.
+
+In another model, where the algorithm can use fields of different characteristics, it extracts counts modulo several primes and recovers the exact count by the Chinese remainder theorem. Once the product of those moduli exceeds a known upper bound on the number of accepting paths, the remainders uniquely determine the count. In our construction this suffices to solve the target problem. Suitable randomized hashing gives another route: with controlled probability it isolates a single genuine witness, preventing a positive count from disappearing modulo 3. This uses algebraic access over $\mathbb F_3$. The resulting algorithm has one-sided error: no-instances are never accepted and yes-instances are accepted with probability at least one-half.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabularx}{\linewidth}{@{}Y Y@{}}
+\toprule
+Access to the constructed oracle & Status of the target problem\\
+\midrule
+Deterministic, one fixed prime characteristic & No polynomial-time solution.\\
+Larger fields of the same characteristic & The same barrier under the stated representability conditions.\\
+Polynomially many suitable distinct characteristics & A polynomial-time solution in the specified access model.\\
+Randomness and algebraic access over $\mathbb F_3$ & A polynomial-time algorithm with one-sided error.\\
+\bottomrule
+\end{tabularx}\par
+{\footnotesize\color{muted} Table 2. Analytic consequences of §10 of the main preprint, not separate machine-checked Lean theorems.}\par
+\end{minipage}
+\end{center}
+
+This brings out the difference between increasing resources within an access mode and changing the mode itself. A richer language of representation does not by itself guarantee the required access to information. Changing access can confer a capability that the old mode lacked at every polynomial budget.
+
+That does not mean a new representation is enough for any difficult problem. Here the lower bound for the old mode and the upper bound for the new one are established separately. That is what makes the comparison informative.
+
+\Needspace{6\baselineskip}
+\section{The epistemological significance: what becomes an object of knowledge}
+In research we must distinguish the content of a result from the means by which it becomes accessible. Recursive Switching offers a concrete example of how to make that distinction mathematical. What follows is an interpretation, not a set of newly proved theorems about knowledge.
+
+\Needspace{4\baselineskip}
+\subsection{From the difficulty of an object to the difficulty of a relation}
+Saying “this problem is hard” leaves a second argument unstated: hard for whom, with what operations, within what budget, and under what mode of observation? In our result the same object is computationally accessible in one mode and not in another. Complexity is a property not just of the structure under study, but of its relation to the permitted means of computation.
+
+For the design of a research system, this points to a useful distinction. The system may not know an answer because it has not yet performed enough operations. Or it may not know because its current operations cannot distinguish the cases that matter. The two situations call for different responses: in the first, keep searching; in the second, study the limits of the search and look for another means. A long search alone does not establish that the second situation holds.
+
+\Needspace{4\baselineskip}
+\subsection{From accumulating answers to accumulating ways to get answers}
+The recursive construction turns previously obtained decision trees into components of the next step. What matters is not simply that each layer gets more information. The lower layer supplies a reusable operator with established semantics and bounded cost. The next layer can build more elaborate procedures from operations that have already been justified.
+
+This suggests a design hypothesis about cumulative inquiry: retain not only answers, but also methods for finding them, together with their domains of applicability. The result of one investigation can become a primitive in another. Progress then consists not just in knowing more facts, but also in changing which results are reachable. Whether an operator is worth keeping depends on the cost of reuse, verification, and maintenance; it does not follow automatically from recursion.
+
+\Needspace{4\baselineskip}
+\subsection{From the correct answer to a contract that must be preserved}
+Two computations can give the same answer and differ in exactly the feature that matters for their next use. In our work that feature is the multiplicity of accepting paths. For ordinary acceptance, one accepting branch and three are equivalent. Modulo 3 they are not.
+
+Before transferring a result, we must specify what makes two representations equivalent. If the number of paths, the cost, the provenance, or the domain of admissibility matters, equal final answers are not enough. Knowledge moved to a new model must carry evidence that the required property survives the transfer. Otherwise the new description can inherit the appearance of the old result without inheriting its evidential force.
+
+\Needspace{4\baselineskip}
+\subsection{From an individual failure to knowledge of a boundary}
+A counterexample can feel like a loss: a hypothesis failed, so the search has to start over. But a well-isolated counterexample changes the subsequent space of hypotheses. It tells us which explanations are no longer admissible. A structural barrier is more powerful still: it rules out a class of ways to obtain the answer, not just one particular program.
+
+That takes discipline. A failed test, the absence of a proof, and a proof of impossibility are three different states. In Recursive Switching the passage from local failure to universal separation required a special construction, strict budgets, and preservation of all previous failures. A research agent must not promote every negative result to a general prohibition. But once a prohibition is justified, it tells us where not to spend further computation.
+
+\keyidea{The shift is from asking only “what is true?” to studying truth, the means for establishing it, and the limits of those means together.}
+
+\Needspace{6\baselineskip}
+\section{Implications for the design of new architectures}
+The mathematical theorem does not describe neural networks, language models, learning, or consciousness. We cannot transfer its results to those systems by simply calling the oracle memory or the switching lemma attention. We can instead identify several engineering principles that echo the study’s essential structural distinctions and can be tested independently.
+
+\Needspace{4\baselineskip}
+\subsection{Principle 1. Govern not only the computation, but how it is done}
+A conventional reasoning loop takes a state, proposes a next step, updates the state, and repeats. A more capable loop must distinguish operations on a problem from operations on the means of solving it. If progress stalls, the system should be able to examine its representation, choose another observation tool, or change the class of hypotheses it tests. Its original goal and success criterion must remain fixed or be explicitly renegotiated.
+
+Consider a small example. A system is checking a program that should return its numeric input. There are two candidates: one always returns its input, and the other does the same for every number except 17, where it returns zero. If the only available evidence is recorded tests on inputs 0 through 15, both hypotheses fit the observations equally well. Repeated reasoning over the same evidence does not produce the missing test result. A query on input 17 distinguishes the two candidates. Access to the source code or to a formal proof would give another way to analyze them. But passing the test on 17 does not establish universal correctness among all possible implementations: it excludes only the specified rival.
+
+This kind of diagnosis also has a rigorous limit. Suppose two possible states of the world yield the same observations for every admissible query, including the answers after any permitted sequence of queries. An algorithm with that access cannot guarantee that it distinguishes the states: at each step it sees the same data and chooses the same next action. If the distributions of all observable traces also coincide, randomness alone cannot distinguish the states. This is a simple consequence of indistinguishability, not a special switching theorem. It is important to distinguish it from a case where a distinguishing query exists but is still unknown or too expensive.
+
+The example shows why the architecture needs a separate diagnostic mechanism. “No solution was found” is not the same as “a solution is unreachable.” The latter calls for an impossibility certificate or an analysis with precisely stated limits on the class of available actions. Without that evidence, the system should preserve its uncertainty.
+
+\Needspace{4\baselineskip}
+\subsection{Principle 2. Change the representation while preserving the essential contract}
+Changing the language of description can lose the very properties the inquiry was meant to establish. The architecture must therefore specify the allowed transformations and state which properties each must preserve. A program transformation, for example, can preserve the computed function but change its runtime, the number of paths, or its ability to explain how a result arose. Different tasks require different criteria for equivalence.
+
+The switching argument offers a design analogy: simplify what carries the information without erasing the target distinction. A new architecture should therefore require two things from an operation: correctness of the transformation and preservation of enough information for further investigation. A compression score is not enough. Collapsing every alternative may be a loss of the ability to investigate, not a solution.
+
+\Needspace{4\baselineskip}
+\subsection{Principle 3. Remember the grounds for a conclusion, not just the outcome}
+In the original proof, remembering actual markers prevents information already revealed from being reused as if it were a newly discovered hidden fact. A research system faces a similar danger when it paraphrases one source several times and mistakes the resulting records for independent confirmation.
+
+The proposal is to store separately the semantic identity of a claim, its evidence, the method by which the evidence was obtained, the domain of applicability, and the history of revisions. The same conclusion can have different grounds, and different formulations can share one source. Two records should be merged only if the merge preserves distinctions needed for later verification. If an assumption changes, dependent conclusions must be checked again rather than automatically inheriting their old status. The history of a counterexample should survive even if the corresponding hypothesis is rejected.
+
+\Needspace{4\baselineskip}
+\subsection{Principle 4. Separate proposing a solution from authority to accept it}
+A verified theorem is not true because its author is confident in the proof. A system architecture can make a comparable distinction: a generator proposes a transformation, and a checker determines whether its conditions have been met. With a formal contract, verification can be deterministic. When only measurements are available, conclusions are limited by the tested range and experimental protocol. The lack of a suitable checker should be a visible state, not permission to declare the result established.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\small\sffamily, >=Latex, node distance=5.5mm and 6mm,
+ block/.style={draw=accent!75,rounded corners=2pt,align=center,minimum height=10mm,text width=40mm,inner sep=4pt},
+ note/.style={align=center,text=muted,font=\footnotesize\sffamily}]
+\node[block,fill=light] (state) {Task, hypotheses,\\ proved properties};
+\node[block,right=of state] (diag) {Diagnose\\ the obstacle};
+\node[block,right=of diag] (act) {Choose an operation\\ or change methods};
+\node[block,below=of act] (execute) {Execute and\\ account for costs};
+\node[block,left=of execute] (verify) {Check\\ the contract};
+\node[block,fill=light,left=of verify] (commit) {Update knowledge\\ and evidence history};
+\draw[->,accent,thick] (state)--(diag);
+\draw[->,accent,thick] (diag)--(act);
+\draw[->,accent,thick] (act)--(execute);
+\draw[->,accent,thick] (execute)--(verify);
+\draw[->,accent,thick] (verify)--(commit);
+\draw[->,accent,thick] (commit)--(state);
+\draw[->,muted,dashed] (verify.south) -- ++(0,-.55) -| node[pos=.27,below,note]{if rejected: record why, revise the hypothesis} ([xshift=4mm]act.east) -- (act.east);
+\end{tikzpicture}\par
+{\footnotesize\color{muted} Fig. 2. A proposed research loop. This is an architectural proposal, not a proved result about neural networks.}\par
+\end{minipage}
+\end{center}
+
+\Needspace{6\baselineskip}
+\section{A recursive AI architecture as a testable hypothesis}
+An especially natural place to test the analogy is in models that apply a shared computational block repeatedly, including looped LLMs. Reusing a block may allow deeper reasoning, but we do not yet know when additional iterations are enough to overcome an obstacle. A plausible hypothesis is that a system benefits not just from repetition, but from the ability to change the kind of actions available to it in response to a verifiable diagnosis.
+
+In the proposed architecture, the language model generates hypotheses, intermediate programs, and proposals for changing methods. A separate state component stores the original contract, model assumptions, alternatives not yet ruled out, the scope of validated operators, and the remaining budget. A checker compares each result with its precise obligation. Instead of adding reasoning without oversight, the system gives each transition one of three outcomes: an accepted guarantee, a recorded reason for rejection, or an explicitly unresolved investigation.
+
+Moving from one representation to another requires evidence that the result transfers, not another description of the old result. Resuming an interrupted task requires retaining its original goal, established results, and outstanding obligations. Reusing an operator must account for the costs of retrieval, verification, and execution. If no admissible action fits the remaining budget, an honest account of what remains unresolved can be a valid outcome. The model does not acquire the right to invent facts merely because it must continue computing.
+
+\Needspace{4\baselineskip}
+\subsection{How to test whether the new architecture is actually useful}
+Architectural hypotheses must be tested separately from the original mathematical theorem. One could select tasks in program search, checkable mathematical claims, or diagnosis with several observation modes. Specify an external correctness criterion in advance, withhold the reference answers, and compare four modes:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.31\linewidth}Y@{}}
+\toprule
+System under comparison & What changes\\
+\midrule
+Baseline & Ordinary search in the original representation.\\
+Recursive & More iterations or deeper repetition within a measured budget.\\
+Memory and verification & The same search, but with reuse of verified operators and a record of the evidence.\\
+Changing access modes & The preceding features plus diagnostics, permitted changes of representation, or new kinds of observation.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Compare the systems at equal or explicitly comparable total costs. Count generation, storage, tool calls, and verification, not just model tokens. Useful measures include the share of tasks solved with an independent certificate, the number of claims accepted in error, the cost of reusing operations, the number of unresolved alternatives, and performance on held-out tasks. To estimate the separate contribution of changing methods, also run controls without that mechanism but with the same available tools and a comparable budget. Otherwise the architecture might be credited for an improvement actually due to added information or external computation.
+
+The evidence would support switching access modes if, at comparable cost, the system overcame measurable information or representation barriers more effectively than the alternatives. It would not gain support if more computation alone matched the effect, if the improvement disappeared on new tasks, or if more unsupported results were accepted. The cumulative-inquiry hypothesis needs separate evidence: a certified operator from one task must retain its scope, actually be reused in a different task, and either lower the total cost or enlarge the reachable class of solutions. These experiments are proposed, not performed in this work.
+
+This research program does not promise that repeated loops, memory, or metacontrol will give AI a universal way around computational barriers. Its narrower goal is to make the distinction between adding more computation and making a justified change in how knowledge is acquired open to investigation.
+
+\Needspace{6\baselineskip}
+\section{What this result is not}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.34\linewidth}Y@{}}
+\toprule
+Claim & Where the result stops\\
+\midrule
+A proof of ordinary NP = UP or a solution to P versus NP & No. The construction uses a special oracle world. Eliminating the oracle in polynomial time has not been established.\\
+An infinite polynomial hierarchy under NP = UP & No. The separation concerns the specified second-level classes.\\
+A separation from every counting method & No. The claim is about each fixed prime modulus individually.\\
+A universal way around algebrization & No. The result specifies particular modes of multilinear access.\\
+A fast method for constructing a separating oracle & No. The constructive finite search can be extremely expensive.\\
+A complete formalization of the standard machine model and the consequences & No. The concrete model’s proof kernel and interface composition were checked; the standard realizations, topology, and algebraic consequences are analytic.\\
+A theorem about new AI architectures or experimentally verified gains & No. The architectural proposals require separate implementation and testing.\\
+Established scientific novelty & Not yet established by independent expert review.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\Needspace{6\baselineskip}
+\section{Conclusion: from answers to the means of discovery}
+The study began with a question: does computational difficulty disappear when ambiguity is removed? To answer precisely in the chosen model, we had to learn how to control the space of possible worlds, preserve uniqueness conditions, account for adaptive dependencies, isolate a mathematical barrier, and accumulate finite witnesses to that barrier without invalidating earlier ones.
+
+What we obtained is not a way to solve any hard problem, but a way to prove that a problem is reachable in one mode and not in another. That distinction may be valuable for new architectures. They could accumulate not only knowledge about objects, but also knowledge of which observations, representations, and operations make those objects investigable. Every extension of capability would then have its own justification, cost, and testable limits.
+
+The qualitative shift, then, is not to make a system reason indefinitely. It is to make its reasoning tools themselves subject to change and verification. Whether that architectural transfer works is posed here as a scientific hypothesis. Testing it, and establishing the originality of the underlying mathematical result, remain tasks for further research and independent criticism.
+
+\vspace{6pt}
+\Needspace{5\baselineskip}
+\noindent\textbf{Status of this text.} This popular-science companion was prepared with AI assistance from the cited technical manuscript and its proof materials. It does not replace the mathematical proof. The diagrams and thought experiments are explanatory, and the architecture is a proposal for further research. Lean was not rerun and the architectures were not tested in preparing this text. Final review by the author and independent peer review remain separate steps.
+
+\Needspace{6\baselineskip}
+\section*{Sources and verification}
+\small
+\noindent[1] Strand, A. \textit{Recursive Switching and Modular Oracle Separations under NP = UP}. Preprint v6.1, 30 November 2026. 25 pages (English original), 28 pages (Russian translation).\par
+\href{https://github.com/Dnarts/proof-carrying-discovery/blob/1e796428b3e2cec3bc5f6d631835cb66abecf23a/papers/recursive-switching-np-up/recursive_switching_np_up_ru.pdf}{Russian PDF} · \href{https://github.com/Dnarts/proof-carrying-discovery/blob/1e796428b3e2cec3bc5f6d631835cb66abecf23a/papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf}{English PDF} · \href{https://github.com/Dnarts/proof-carrying-discovery/tree/1e796428b3e2cec3bc5f6d631835cb66abecf23a/papers/recursive-switching-np-up}{Research materials, pinned GitHub revision}.
+
+\noindent[2] Gla\ss er, C.; Wechsung, G. Relativizing function classes. \textit{Journal of Universal Computer Science}, 9(1), 34--50 (2003). \href{https://doi.org/10.3217/jucs-009-01-0034}{DOI: 10.3217/jucs-009-01-0034}. This source is cited in the main preprint. No independent search for priority was undertaken for this companion.
+
+\noindent[3] G9c. \textit{Recursive Switching, Parallel Cycle 18: Linux verification}, Lean 4.36.0.\par
+\noindent Marker: \texttt{G9C\_SEMANTIC\_TRANSPORT\_KERNEL\_PASS}.\par
+\href{https://github.com/Dnarts/proof-carrying-discovery/blob/1e796428b3e2cec3bc5f6d631835cb66abecf23a/papers/recursive-switching-np-up/verification/VERIFICATION.md}{Reproduction report} · \href{https://github.com/Dnarts/proof-carrying-discovery/blob/1e796428b3e2cec3bc5f6d631835cb66abecf23a/papers/recursive-switching-np-up/verification/cycle18/GlobalSingletonEncoding.lean}{Cumulative Lean kernel} · \href{https://github.com/Dnarts/proof-carrying-discovery/blob/1e796428b3e2cec3bc5f6d631835cb66abecf23a/papers/recursive-switching-np-up/verification/cycle18/LEAN_VERIFICATION.log}{Verification log}.\par
+\noindent SHA-256 of the verified G9c archive:\par
+{\footnotesize\ttfamily c1f8fe480017a9cd6c3ebd235490f4fe2\allowbreak c4b9868dbaeaa03bba4fe4dfdca04c4}\par
+
+\noindent[4] G10. \textit{Final pre-submission audit}, Cycle 19. Analytic audit of the transfer, numeric conditions, algebraic consequences, and scope of formalization. \href{https://github.com/Dnarts/proof-carrying-discovery/blob/1e796428b3e2cec3bc5f6d631835cb66abecf23a/papers/recursive-switching-np-up/verification/FINAL_AUDIT_EN.md}{Audit text}.
+
+\noindent\textcolor{muted}{Eight SHA-256 entries in the complete v6.1 package were cross-checked for the preparation of this text. The main preprint, kernel, and proof archives were not modified.}
+\end{document}

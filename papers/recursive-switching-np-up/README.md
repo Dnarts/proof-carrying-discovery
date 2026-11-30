@@ -10,6 +10,19 @@ There exists an oracle $A$ such that $\mathrm{NP}^A=\mathrm{UP}^A$ and a single 
 
 The work concerns relativized complexity classes. It does **not** prove unrelativized NP = UP, settle P versus NP, or establish an infinite polynomial hierarchy.
 
+## Popular companion · Научно-популярное приложение
+
+**When Uniqueness Is Not Enough / Когда единственности недостаточно** (30 November 2026)
+
+Removing ambiguity from verification does not remove every computational barrier. The companion explains why this is true in the constructed oracle world, how the available operations affect what can be computed, and why a system might benefit from changing representations rather than simply reasoning for longer. Its proposals for AI architectures are research hypotheses, not consequences of the oracle theorem.
+
+| Language | Read | Source |
+|---|---|---|
+| English | [PDF](explainer/ambiguity_and_limits_en.pdf) | [TeX](explainer/ambiguity_and_limits_en.tex) |
+| Русский (оригинал) | [PDF](explainer/ambiguity_and_limits_ru.pdf) | [TeX](explainer/ambiguity_and_limits_ru.tex) |
+
+The companion is distributed separately from the frozen research bundle.
+
 ## Proof and verification
 
 | Material | Current version |
