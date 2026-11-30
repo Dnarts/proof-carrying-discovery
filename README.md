@@ -19,7 +19,7 @@ A Lean-verified framework for changing how a system searches while it runs. In a
 | --- | --- | --- |
 | Preprint PDF · 20 pages / страниц | [Read PDF](papers/contract-relative-transformation/v1.0-rc4/CRTT-preprint-v1.0-rc4.pdf) | [Читать PDF](papers/contract-relative-transformation/v1.0-rc4/CRTT-preprint-v1.0-rc4-ru.pdf) |
 | Single-file LaTeX / Один TEX-файл | [TEX](papers/contract-relative-transformation/v1.0-rc4/CRTT-preprint-v1.0-rc4.tex) | [TEX](papers/contract-relative-transformation/v1.0-rc4/CRTT-preprint-v1.0-rc4-ru.tex) |
-| Plain-language guide / Научпоп | [HTML](papers/contract-relative-transformation/v1.0-rc4/crtt-en.html) | [HTML](papers/contract-relative-transformation/v1.0-rc4/crtt.html) |
+| Plain-language guide / Научпоп | [Read guide](docs/crtt/guide-en.md) | [Читать научпоп](docs/crtt/guide-ru.md) |
 
 **Formal artifact / Формальное приложение:** [Full archive · ZIP](papers/contract-relative-transformation/v1.0-rc4/CRTT-v1.0-FULL-ARCHITECTURE-RECONCILED.zip) · [SHA-256](papers/contract-relative-transformation/v1.0-rc4/CRTT-v1.0-FULL-ARCHITECTURE-RECONCILED.zip.sha256) · [Lean sources](papers/contract-relative-transformation/v1.0-rc4/formal/canonical/) · [Verification status](papers/contract-relative-transformation/v1.0-rc4/formal/VERIFICATION_RU.md).
 
