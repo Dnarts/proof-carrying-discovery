@@ -1,0 +1,25 @@
+{
+  "source_policy": "PASS",
+  "ancestor_manifest_entries": 23,
+  "ancestor_controls": 8,
+  "ancestor_sha256": "765bf3f0263045acad368cb4ffa921537c49727cd18f67f58c0bdc71724c9481",
+  "base_source_sha256": "84b15741d706e4b01a3270dfce4b86f6ef3670f220ab814b754d783e2ba61634",
+  "extension_sha256": "04d4b8b2ce04bd353324b0c5a6eaaffd23bd437ddd33271b5dc5bb975e6a1e93",
+  "theorems_expected": 1093,
+  "new_theorems": 18,
+  "exact_tests_passed": true,
+  "python_suites": 28,
+  "budget_example_replayed": true,
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "theorems_audited": 1093,
+  "axiom_histogram": {
+    "(none)": 63,
+    "propext": 371,
+    "Quot.sound,propext": 659
+  },
+  "status": "G9C_SEMANTIC_TRANSPORT_KERNEL_PASS",
+  "detail": "Fresh semantic transport audit passed.",
+  "kernel_verified": true,
+  "source_sha256": "91f18558c6eea372ffa8da81a97176356ed3a6574f34a647a04bfb2f0951d602",
+  "kernel_log_sha256": "0f3382f688019c8d6cd95bf8e06d3edd345a0cf653c7963ba152de7b782c08c0"
+}

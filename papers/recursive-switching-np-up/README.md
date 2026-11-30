@@ -1,16 +1,60 @@
 # Recursive Switching and Modular Oracle Separations under NP = UP
 
-Canonical English and Russian editions, 26 November 2026 (Cycle XXI).
+**Aleksandr Strand · English preprint v6.1 · 30 November 2026**
 
-- Technical preprint: [English PDF](recursive_switching_np_up_en.pdf) · [TeX](recursive_switching_np_up_en.tex) · [Русский PDF](recursive_switching_np_up_ru.pdf) · [TeX](recursive_switching_np_up_ru.tex) · [简体中文 PDF](recursive_switching_np_up_zh.pdf) · [TeX](recursive_switching_np_up_zh.tex) · [עברית PDF](recursive_switching_np_up_he.pdf) · [TeX](recursive_switching_np_up_he.tex).
-- [Zenodo](https://zenodo.org/records/24585707?preview=1&preview_file=recursive_switching_np_up_en.pdf): English preprint.
-- Plain-language companion / Научпоп: [English PDF](interface_barrier_popular_en.pdf) · [TeX](interface_barrier_popular_en.tex) · [Русский PDF](interface_barrier_popular_ru.pdf) · [TeX](interface_barrier_popular_ru.tex) · [简体中文 PDF](interface_barrier_popular_zh.pdf) · [TeX](interface_barrier_popular_zh.tex) · [עברית PDF](interface_barrier_popular_he.pdf) · [TeX](interface_barrier_popular_he.tex).
-- [Translation sources (ZIP)](recursive_switching_np_up_translation_sources.zip): English companion and Hebrew and Simplified Chinese TeX for both texts, with build notes and checksums.
-- The Hebrew and Simplified Chinese PDFs translate the current editions and retain the stated scope of the analytic result and the Lean audit.
-- [Full canonical bundle](rs_bundle.zip): two preprints, seven Lean 4.36.0 modules, source drafts, verification scripts and logs, and a matching checksum manifest.
-- [Lean 4 verification artifact (ZIP)](recursive-switching-lean4-artifact-v1.0.zip): seven modules, original audit logs, a verifier, and checksums.
-- [Checksums for this directory](SHA256SUMS.txt) · [Canonical manifest for the extracted bundle](BUNDLE_SHA256SUMS.txt). The explainer and translations are separate from the canonical bundle.
+[**Read the preprint (PDF, 25 pages)**](recursive_switching_np_up_en.pdf)
 
-## Scope
+## Main result
 
-The separation concerns oracle models with \(\mathrm{NP}^A = \mathrm{UP}^A\), not the unrelativized equality. The supplied Lean audit covers 45 statements across seven modules, including selected combinatorial, algebraic and finite-stage bridge results. The full oracle separation and its analytic ingredients are developed in the preprint, not claimed as an end-to-end Lean theorem.
+There exists an oracle $A$ such that $\mathrm{NP}^A=\mathrm{UP}^A$ and a single unary language $L_A$ belongs to $\Sigma_2^{P,A}$ but not to $\mathrm{Mod}_p\mathrm{P}^A$ for any prime $p$. The separating oracles form a dense $G_\delta$ in the specified concrete unique-witness space. The construction preserves compatible finite prefixes and yields arbitrarily late errors for each fixed polynomially clocked modular machine.
+
+The work concerns relativized complexity classes. It does **not** prove unrelativized NP = UP, settle P versus NP, or establish an infinite polynomial hierarchy.
+
+## Proof and verification
+
+| Material | Current version |
+|---|---|
+| [Preprint PDF](recursive_switching_np_up_en.pdf) | v6.1, 25 pages |
+| [LaTeX source](recursive_switching_np_up_en.tex) | v6.1 |
+| [Cumulative Lean source](verification/cycle18/GlobalSingletonEncoding.lean) | G9c, Lean 4.36.0 |
+| [Verification status](verification/cycle18/LEAN_STATUS.json) · [Kernel log](verification/cycle18/LEAN_VERIFICATION.log) · [Replay report](verification/VERIFICATION.md) | Recorded Linux replay: 1,093 declarations, 28 Python suites, 6 additional controls; no errors, warnings, `sorryAx`, or `Classical.choice` |
+| [Semantic audit](verification/cycle18/ANALYTIC_AUDIT_18.md) | G9c |
+| [Final mathematical audit](verification/FINAL_AUDIT_EN.md) · [Audit ZIP](verification/RS_cycle19_G10_release_audit.zip) | G10 |
+| [Manuscript build](MANUSCRIPT_BUILD.json) · [Editorial patch](V6_TO_V6_1.patch) | v6 to v6.1 |
+
+The Lean kernel verifies the concrete operational separation and the composition of two explicit counted-machine interfaces. Their realization for conventional multitape machines, topology, and algebraic consequences are analytic. The archived verification log is the evidence for the reported run; this editorial and repository update does not recompile Lean. Independent scientific peer review and confirmation of novelty remain pending.
+
+## Complete release and reproduction
+
+The complete current ZIP is preserved **byte for byte** in 14 binary segments under `verification/bundle_parts/`, rather than in a single large Git blob. The readable files above are also available directly. The ZIP includes the original G9c archive with its full ancestry, original and repaired logs, patches, independent tests, and replay tools, and the G10 audit.
+
+From this directory in a repository checkout, reconstruct the full release with Python 3 (standard library only):
+
+```sh
+python3 restore_bundle.py
+sha256sum -c BUNDLE_SHA256SUMS.txt
+unzip rs_bundle.zip -d release
+```
+
+If you only want the release, [download restore_bundle.py](https://raw.githubusercontent.com/Dnarts/proof-carrying-discovery/main/papers/recursive-switching-np-up/restore_bundle.py) and run `python3 restore_bundle.py --download`. The script retrieves missing segments from this public repository and checks every segment, the complete archive, its internal manifest, and the frozen G9c archive hash. It refuses a mismatching existing ZIP. No credentials or third-party packages are required.
+
+SHA-256 of the reconstructed ZIP:
+
+```text
+e29e252b50f0cf626c1a6bb7b721137a43d85ad534cb373c3e07501a86e1d8f7
+```
+
+To replay the kernel, unpack `release/verification/RS_Parallel_Cycle_18_G9c_LINUX_VERIFIED.zip` in its own directory, install official Lean 4.36.0, and follow the enclosed `VERIFICATION.md` and `cycle18/README.md`. From the extracted G9c package:
+
+```sh
+(cd cycle18 && python3 -B verify.py)
+sh evidence/replay_controls.sh
+```
+
+Expected success marker: `G9C_SEMANTIC_TRANSPORT_KERNEL_PASS`. The directly browsable proof and log in this repository are snapshots; full replay uses the complete reconstructed archive.
+
+[Directory checksums](SHA256SUMS.txt) · [Reconstructed ZIP checksum](BUNDLE_SHA256SUMS.txt) · [Extracted release manifest](EXTRACTED_BUNDLE_SHA256SUMS.txt).
+
+## Version policy
+
+v6.1 supersedes previous manuscripts. Earlier translations, popular explanations and superseded verification bundles are removed from the current directory, but remain available through Git history. This release contains only the current English research and its evidence. The Zenodo record has not been updated as part of this GitHub revision.

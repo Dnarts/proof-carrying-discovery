@@ -1,0 +1,14 @@
+{
+  "version": "6.1",
+  "source_v6_sha256": "1f54fed303a74dc4705fbb43553933c5eb58365fb5fc244990d986044a83f074",
+  "source_v6_1_sha256": "76a80f6a395b9fea5889cb6535cd5d4cf69154782f0277a1e7f3b0e81c3f8ae1",
+  "pdf_sha256": "c26e416d056b802438d68bb91c14aa614f7f15f169370e225c5499c22b6af8e8",
+  "pdf_pages": 25,
+  "latex_build": "two successful pdflatex passes",
+  "warnings_or_errors": false,
+  "unresolved_references": false,
+  "g9c_archive_sha256": "c1f8fe480017a9cd6c3ebd235490f4fe2c4b9868dbaeaa03bba4fe4dfdca04c4",
+  "recorded_lean_status": "G9C_SEMANTIC_TRANSPORT_KERNEL_PASS",
+  "lean_recompiled": false,
+  "revision_scope": "three editorial clarifications plus date/version and reference pagination"
+}

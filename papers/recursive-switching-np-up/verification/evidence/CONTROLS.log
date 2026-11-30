@@ -1,0 +1,6 @@
+accepts_exact_query: propext
+rejects_exact_query: propext
+rejects_false_flag: propext
+cutoff_before_ask_rejects: propext
+relation_queries_literal_0xy: propext
+empty_input_quantifier: Quot.sound, propext

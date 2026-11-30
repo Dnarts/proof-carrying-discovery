@@ -1,0 +1,11 @@
+--- a/G9c_extension.lean.part
++++ b/G9c_extension.lean.part
+@@ -83,7 +83,7 @@
+     g9bNativeCount (g9bStep g9cPredicateTable) A (k+2) ⟨2,left,[],q⟩ = g6I (!(A q)) := by
+   change (if A q then g9bNativeCount (g9bStep g9cPredicateTable) A k ⟨8,left,[],q⟩
+     else g9bNativeCount (g9bStep g9cPredicateTable) A k ⟨9,left,[],q⟩) = _
+-  cases k <;> cases h : A q <;> simp only [h,g9bNativeCount,g9bStep,g9bFetch,g9bInstruction,
++  cases k <;> cases h : A q <;> simp only [g9bNativeCount,g9bStep,g9bFetch,g9bInstruction,
+     g9cPredicateTable,g6bAt,Option.getD,g6I,Bool.not_true,Bool.not_false,Bool.false_eq_true,reduceIte]
+ 
+ theorem g9c_copy_count (A : G6BWord → Bool) : ∀ (u : G6BWord) (left : List Nat) (q : G6BWord) (k : Nat),

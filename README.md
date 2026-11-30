@@ -37,21 +37,15 @@ Evidence-scoped program discovery, finite model-class refutation, controlled rep
 
 [**All preprints: English · Русский · 简体中文 · עברית**](docs/PREPRINT_LANGUAGES.md)
 
-## Recursive Switching and Modular Oracle Separations under NP = UP (26 November 2026)
+## Recursive Switching and Modular Oracle Separations under NP = UP (v6.1 · 30 November 2026)
 
-In an oracle model, unique witnesses do not remove the gap between access in one fixed characteristic and access across characteristics.
+One oracle simultaneously satisfies NP^A = UP^A and admits a unary second-level language outside every fixed-prime modular counting class. The separation is relativized.
 
-[English PDF](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [Русский PDF](papers/recursive-switching-np-up/recursive_switching_np_up_ru.pdf) · [简体中文 PDF](papers/recursive-switching-np-up/recursive_switching_np_up_zh.pdf) · [עברית PDF](papers/recursive-switching-np-up/recursive_switching_np_up_he.pdf)
+[**Read the English preprint v6.1 (PDF, 25 pages)**](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [LaTeX](papers/recursive-switching-np-up/recursive_switching_np_up_en.tex) · [Full release and replay instructions](papers/recursive-switching-np-up/)
 
-**Научпоп / Plain-language companion:** [Русский PDF](papers/recursive-switching-np-up/interface_barrier_popular_ru.pdf) · [English PDF](papers/recursive-switching-np-up/interface_barrier_popular_en.pdf) · [简体中文 PDF](papers/recursive-switching-np-up/interface_barrier_popular_zh.pdf) · [עברית PDF](papers/recursive-switching-np-up/interface_barrier_popular_he.pdf)
+**Verification:** [Cumulative Lean 4.36.0 source](papers/recursive-switching-np-up/verification/cycle18/GlobalSingletonEncoding.lean) · [Recorded status](papers/recursive-switching-np-up/verification/cycle18/LEAN_STATUS.json) · [Kernel log](papers/recursive-switching-np-up/verification/cycle18/LEAN_VERIFICATION.log) · [Final audit](papers/recursive-switching-np-up/verification/FINAL_AUDIT_EN.md).
 
-[Full bundle (ZIP)](papers/recursive-switching-np-up/rs_bundle.zip) · [Zenodo](https://zenodo.org/records/24585707?preview=1&preview_file=recursive_switching_np_up_en.pdf) · [Lean 4 verification artifact (ZIP)](papers/recursive-switching-np-up/recursive-switching-lean4-artifact-v1.0.zip) · [Translation sources (ZIP)](papers/recursive-switching-np-up/recursive_switching_np_up_translation_sources.zip) · [Sources and checksums](papers/recursive-switching-np-up/)
-
-**Lean 4 verification artifact**
-
-Can eliminating ambiguity make a hard problem easy? This work shows that, in a constructed oracle model, the answer is no. The oracle is built so that every problem in NP has an unambiguous verifier, yet a single second-level problem, deciding whether a table has an empty row, remains beyond polynomial-time counting modulo any fixed prime. Even extending the field without changing its characteristic does not make the problem decidable in deterministic polynomial time. Allowing access across different prime characteristics does.
-
-The proof develops a recursive switching method that simplifies what a machine can observe across layers of the oracle while preserving the distinction between a table with an empty row and one without. This companion artifact contains seven Lean 4.36.0 modules that formalize selected combinatorial and algebraic steps and a conditional bridge for the finite-stage argument. The construction of the infinite oracle and the full separation are proved analytically in the preprint. The result is about oracle models, not the unrelativized relationship between P and NP.
+The frozen G9c replay reports 1,093 audited declarations, 28 Python suites and six additional Lean controls, with no errors, warnings, sorryAx or Classical.choice. Lean verifies the concrete operational result and the composition of the counted semantic interfaces; conventional-machine realizations and the topological and algebraic consequences remain analytic. The manuscript is prepared for independent review, not peer-reviewed.
 
 ## Information-Theoretic Blind Spots of Finite Black-Box Auditing v2.0 (25 November 2026)
 
@@ -160,15 +154,13 @@ Cite the **specific preprint and source commit** supporting each claim: [Meta-Sy
 
 Основная линия: **найти программу → проверить идентифицируемость → опровергнуть недостаточный класс → сменить представление → синтезировать решение → формально проверить его поведение.**
 
-## «Рекурсивные switching-леммы и модульные оракульные разделения при NP = UP»
+## «Рекурсивные switching-леммы и модульные оракульные разделения при NP = UP» (v6.1 · 30 ноября 2026)
 
-Оракульное разделение между доступом в фиксированной характеристике и доступом с её сменой при единственности свидетелей. Это не утверждение о нерелятивизированном NP = UP.
+Один оракул с NP^A = UP^A и унарным языком второго уровня, не принадлежащим ни одному классу модульного подсчёта с фиксированным простым модулем. Результат релятивизирован; он не доказывает обычное NP = UP.
 
-[English PDF](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [Русский PDF](papers/recursive-switching-np-up/recursive_switching_np_up_ru.pdf) · [简体中文 PDF](papers/recursive-switching-np-up/recursive_switching_np_up_zh.pdf) · [עברית PDF](papers/recursive-switching-np-up/recursive_switching_np_up_he.pdf)
+[**Актуальный английский препринт v6.1 (PDF, 25 страниц)**](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [TeX](papers/recursive-switching-np-up/recursive_switching_np_up_en.tex) · [Полный пакет и инструкция проверки](papers/recursive-switching-np-up/) · [Ядро Lean](papers/recursive-switching-np-up/verification/cycle18/GlobalSingletonEncoding.lean) · [Итоговый аудит](papers/recursive-switching-np-up/verification/FINAL_AUDIT_EN.md).
 
-**Научпоп / Plain-language companion:** [Русский PDF](papers/recursive-switching-np-up/interface_barrier_popular_ru.pdf) · [English PDF](papers/recursive-switching-np-up/interface_barrier_popular_en.pdf) · [简体中文 PDF](papers/recursive-switching-np-up/interface_barrier_popular_zh.pdf) · [עברית PDF](papers/recursive-switching-np-up/interface_barrier_popular_he.pdf)
-
-[Full bundle (ZIP)](papers/recursive-switching-np-up/rs_bundle.zip) · [Zenodo](https://zenodo.org/records/24585707?preview=1&preview_file=recursive_switching_np_up_en.pdf) · [Lean 4 verification artifact (ZIP)](papers/recursive-switching-np-up/recursive-switching-lean4-artifact-v1.0.zip) · [Translation sources (ZIP)](papers/recursive-switching-np-up/recursive_switching_np_up_translation_sources.zip) · [Sources and checksums](papers/recursive-switching-np-up/)
+В архиве G9c зафиксированы 1093 аудированные декларации, 28 наборов Python-тестов и 6 дополнительных проверок Lean. Реализация интерфейсов стандартных машин и алгебраические следствия остаются аналитическими.
 
 ## «Информационно-теоретические слепые зоны конечного black-box аудита» v2.0
 
@@ -234,11 +226,9 @@ Cite the **specific preprint and source commit** supporting each claim: [Meta-Sy
 
 # 中文简介
 
-**递归转换与 NP = UP 条件下的模计数预言机分离** · [English PDF](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [Русский PDF](papers/recursive-switching-np-up/recursive_switching_np_up_ru.pdf) · [简体中文 PDF](papers/recursive-switching-np-up/recursive_switching_np_up_zh.pdf) · [עברית PDF](papers/recursive-switching-np-up/recursive_switching_np_up_he.pdf)
+**递归转换与 NP = UP 条件下的模计数预言机分离（v6.1，2026 年 11 月 30 日）** · [English preprint (PDF)](papers/recursive-switching-np-up/recursive_switching_np_up_en.pdf) · [TeX](papers/recursive-switching-np-up/recursive_switching_np_up_en.tex) · [完整材料与验证说明](papers/recursive-switching-np-up/) · [Lean 源码](papers/recursive-switching-np-up/verification/cycle18/GlobalSingletonEncoding.lean) · [审计报告](papers/recursive-switching-np-up/verification/FINAL_AUDIT_EN.md)
 
-**Научпоп / Plain-language companion:** [Русский PDF](papers/recursive-switching-np-up/interface_barrier_popular_ru.pdf) · [English PDF](papers/recursive-switching-np-up/interface_barrier_popular_en.pdf) · [简体中文 PDF](papers/recursive-switching-np-up/interface_barrier_popular_zh.pdf) · [עברית PDF](papers/recursive-switching-np-up/interface_barrier_popular_he.pdf)
-
-[Full bundle (ZIP)](papers/recursive-switching-np-up/rs_bundle.zip) · [Zenodo](https://zenodo.org/records/24585707?preview=1&preview_file=recursive_switching_np_up_en.pdf) · [Lean 4 verification artifact (ZIP)](papers/recursive-switching-np-up/recursive-switching-lean4-artifact-v1.0.zip) · [Translation sources (ZIP)](papers/recursive-switching-np-up/recursive_switching_np_up_translation_sources.zip) · [Sources and checksums](papers/recursive-switching-np-up/)
+本结果是预言机相对化分离，并非非相对化 NP = UP 的证明。G9c 的记录包括 1,093 个已审计声明；标准机器的实现接口与代数推论为解析证明。
 
 **有限黑箱审计的信息论盲区 v2.0** · [English PDF](papers/blackbox-auditing/v2.0/blackbox_auditing_v2_en.pdf) · [Русский PDF](papers/blackbox-auditing/v2.0/blackbox_auditing_v2_ru.pdf) · [简体中文 PDF](papers/blackbox-auditing/v2.0/blackbox_auditing_v2_zh.pdf) · [עברית PDF](papers/blackbox-auditing/v2.0/blackbox_auditing_v2_he.pdf) · [Sources and evidence ZIP](papers/blackbox-auditing/v2.0/blackbox_auditing_v2_sources_and_evidence.zip)
 

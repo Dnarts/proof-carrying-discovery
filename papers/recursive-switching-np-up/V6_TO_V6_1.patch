@@ -1,0 +1,47 @@
+--- recursive_switching_np_up_v6_en.tex
++++ recursive_switching_np_up_v6_1_en.tex
+@@ -49,7 +49,7 @@
+ \newcommand{\ttn}[1]{\texttt{\detokenize{#1}}}
+ \title{\textbf{Recursive Switching and Modular Oracle Separations under $\NP=\UP$}}
+ \author{Aleksandr Strand\\[2pt]\small Independent Researcher\\\small\href{mailto:strandlex@gmail.com}{\texttt{strandlex@gmail.com}}}
+-\date{November 29, 2026\\\small Preprint, version 6}
++\date{November 30, 2026\\\small Preprint, version 6.1}
+ \begin{document}
+ \maketitle
+ \begin{abstract}
+@@ -88,6 +88,9 @@
+ 
+ \paragraph{Scope.}
+ The theorem is a relativized existence result, not a nonrelativizing solution of $\Pcl$ versus $\NP$~\cite{BakerGillSolovay1975,Cook2000}, and it does not establish an infinite polynomial hierarchy under $\NP=\UP$. In particular, separation from every single fixed prime is not automatically separation from a machine combining multiple characteristics. No independent scientific peer review of the proof or exhaustive priority determination is claimed.
++
++\paragraph{Organization of the paper.}
++Sections~\ref{sec:model}--\ref{sec:diagonal} develop the concrete operational model, recursive switching, numerical feasibility, and simultaneous diagonalization, with the principal finite and operational claims supported by the verified Lean kernel. Section~\ref{sec:transfer} gives the analytic conventional-machine realizations and their verified composition. Section~\ref{sec:algebra} derives analytic hierarchy and algebraic-access consequences. Appendix~\ref{app:verification} identifies the exact formal witnesses and replay artifacts.
+ 
+ \section{A concrete acyclic unique-witness space}\label{sec:model}
+ \subsection{Counted, clocked computations}
+@@ -431,7 +434,7 @@
+ \[
+  U=\alpha^{10},\quad L_*=\alpha^{13},\quad R_*=\alpha^{19},\quad V_*=\alpha^{26}.
+ \]
+-These last three symbols are exponent caps, not the actual domain size, surviving dimension, or oracle valuation. We have $Y\ge10$, $\alpha\ge128$, and $Y+1\le\alpha$. For $x=64Y+2$, $2m+1\le2^x$, $m+1\le2^{64Y+1}$, and $x\le\alpha^2$. Since $c,e\le Y\le\alpha$,
++These four symbols denote auxiliary exponent bounds, not fixed base-row states, actual domain sizes, surviving dimensions, or oracle valuations. We have $Y\ge10$, $\alpha\ge128$, and $Y+1\le\alpha$. For $x=64Y+2$, $2m+1\le2^x$, $m+1\le2^{64Y+1}$, and $x\le\alpha^2$. Since $c,e\le Y\le\alpha$,
+ \[
+  W\le2^{Y+xe+x+1}\le2^{\alpha^4}=2^h.
+ \]
+@@ -593,7 +596,7 @@
+ \end{equation}
+ No variable-index polynomial interpreter is needed: the compiled predicate, its index, and its polynomial time bound are fixed. The residue extraction decides the nonzero count, giving the reverse inclusion to Proposition~\ref{prop:fixed} for an odd prime field.
+ 
+-The same identity gives the residues of the exact count modulo polynomially many distinct odd primes. Choose $\ell(n)+1$ such primes of polynomial magnitude (standard prime-counting bounds suffice); deterministic sieving within a polynomial range enumerates them. Their product exceeds $2^{\ell(n)}$, an upper bound on the count. The Chinese remainder theorem reconstructs the count in polynomial time. Conversely a $\SharpP^A$ oracle evaluates each weighted coordinate sum in \eqref{eq:multilinear}: for a variable characteristic, guess a polynomial-bit integer and accept precisely for guesses below the computed nonnegative representative weight. This represents the exact coordinate sum before taking its residue. Hence no assumption of $p$ physical instructions for a large, variable prime is necessary. The polynomial-size representation assumption supplies the efficient field arithmetic. This establishes the first equality of \eqref{eq:multi}. Exact polynomial-bit counts and threshold queries give $\Pcl^{\SharpP^A}=\Pcl^{\PP^A}$ by binary search in one direction and comparison in the other. Finally use the relativized form of Toda's theorem~\cite{Toda1991}. For the particular target one can also avoid Toda's theorem: count nonempty rows using their unambiguous $\NP^A$ verifiers and compare the count with $2^m$.
++The same identity gives the residues of the exact count modulo polynomially many distinct odd primes. Choose $\ell(n)+1$ such primes of polynomial magnitude (standard prime-counting bounds suffice); deterministic sieving within a polynomial range enumerates them. Their product exceeds $2^{\ell(n)}$, an upper bound on the count. The Chinese remainder theorem reconstructs the count in polynomial time. Conversely a $\SharpP^A$ oracle evaluates each weighted coordinate sum in \eqref{eq:multilinear}: for a variable characteristic, guess a pair $(x,r)$, with $x$ a Boolean input to the queried multilinear extension and $r$ encoded by exactly $\lceil\log_2 p\rceil$ bits. Accept precisely when $A(x)=1$ and $0\le r<w(x)$, where $w(x)\in\{0,\ldots,p-1\}$ is the canonical nonnegative representative of the relevant prime-field coordinate of the Lagrange weight. Thus exactly $A(x)w(x)$ paths accept for each $x$, and the count is the exact coordinate sum before taking its residue. Hence no assumption of $p$ physical instructions for a large, variable prime is necessary. The polynomial-size representation assumption supplies the efficient field arithmetic. This establishes the first equality of \eqref{eq:multi}. Exact polynomial-bit counts and threshold queries give $\Pcl^{\SharpP^A}=\Pcl^{\PP^A}$ by binary search in one direction and comparison in the other. Finally use the relativized form of Toda's theorem~\cite{Toda1991}. For the particular target one can also avoid Toda's theorem: count nonempty rows using their unambiguous $\NP^A$ verifiers and compare the count with $2^m$.
+ \end{proof}
+ 
+ \begin{corollary}[Characteristic versus field size]\label{cor:char}
+@@ -721,7 +724,6 @@
+ \subsection{Disclosure and review boundary}
+ AI assistants were used in hypothesis exploration, proof structuring, Lean proof preparation, independent finite test design, and manuscript preparation. The author supplied the verified Linux replay and cumulative artifacts. The conventional multitape simulation, the interpretation in the standard polynomial hierarchy, the topological $G_\delta$ statement, the minimal-height analytic growth estimates, and the field-arithmetic and randomized corollaries are analytic arguments in this manuscript, not additional formalized standard-model or field-library theorems. The manuscript and proof development have not undergone independent human scientific peer review. In particular the priority and novelty of the proposed recursive switching contribution require specialist scrutiny.
+ 
+-\clearpage
+ \begin{thebibliography}{99}
+ \small
+ \bibitem{AaronsonWigderson2009} S.~Aaronson and A.~Wigderson. Algebrization: A new barrier in complexity theory. \emph{ACM Transactions on Computation Theory}, 1(1):2:1--2:54, 2009. \href{https://www.scottaaronson.com/papers/alg.pdf}{Paper}.

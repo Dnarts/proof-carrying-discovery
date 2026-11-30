@@ -1,382 +1,741 @@
 \documentclass[11pt,a4paper]{article}
-
-\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,tabularx}
-\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
 \usepackage{microtype}
-\setlength{\emergencystretch}{3em}
+\usepackage{xcolor}
 \usepackage{hyperref}
-
-\definecolor{primary}{RGB}{24,64,122}
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary
-}
-
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-
+\usepackage{enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue!48!black,citecolor=blue!48!black,urlcolor=blue!48!black,
+ pdftitle={Recursive Switching and Modular Oracle Separations under NP = UP},pdfauthor={Aleksandr Strand}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks[1]
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\Pcl}{\mathsf{P}}
+\newcommand{\Pcl}{\mathsf P}
 \newcommand{\NP}{\mathsf{NP}}
-\newcommand{\coNP}{\mathsf{coNP}}
 \newcommand{\UP}{\mathsf{UP}}
-\newcommand{\PP}{\mathsf{PP}}
+\newcommand{\coNP}{\mathsf{coNP}}
 \newcommand{\PH}{\mathsf{PH}}
+\newcommand{\PP}{\mathsf{PP}}
 \newcommand{\RP}{\mathsf{RP}}
-\newcommand{\BPP}{\mathsf{BPP}}
-\newcommand{\Modp}{\mathrm{Mod}_p\mathsf{P}}
-\newcommand{\Modthree}{\mathrm{Mod}_3\mathsf{P}}
-\newcommand{\SharpP}{\#\mathsf{P}}
-\newcommand{\SigTwo}{\Sigma_2^{\mathsf{P}}}
-\newcommand{\DT}{\mathrm{DT}}
-\newcommand{\CDT}{\mathrm{CDT}}
-\newcommand{\OR}{\mathrm{OR}}
-\newcommand{\F}{\mathbb{F}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\Prb}{\Pr}
+\newcommand{\Modp}{\mathrm{Mod}_p\mathsf P}
+\newcommand{\SharpP}{\#\mathsf P}
+\newcommand{\SigTwo}{\Sigma_2^{\mathsf P,A}}
+\newcommand{\DelTwo}{\Delta_2^{\mathsf P,A}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OR}{\operatorname{OR}}
+\newcommand{\DT}{\operatorname{DT}}
 \newcommand{\GI}{GI_1}
-
-\newcommand{\takeaway}[2]{%
-  \vspace{4pt}\noindent\colorbox{primary!7}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.4em}#2\vspace{3pt}%
-    }%
-  }\vspace{4pt}%
-}
-
-\title{\textbf{Recursive Switching and Modular Oracle Separations under $\NP = \UP$}}
-\author{Aleksandr Strand\\ \small Independent Researcher}
-\date{November 26, 2026}
-
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\enc}{\operatorname{enc}}
+\newcommand{\ind}[1]{\mathbf 1[#1]}
+\newcommand{\Xspace}{X_*}
+\newcommand{\LA}{\mathcal L_A}
+\newcommand{\alg}{\widetilde A}
+\newcommand{\ttn}[1]{\texttt{\detokenize{#1}}}
+\title{\textbf{Recursive Switching and Modular Oracle Separations under $\NP=\UP$}}
+\author{Aleksandr Strand\\[2pt]\small Independent Researcher\\\small\href{mailto:strandlex@gmail.com}{\texttt{strandlex@gmail.com}}}
+\date{November 30, 2026\\\small Preprint, version 6.1}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-We investigate the tension between eliminating nondeterministic ambiguity ($\NP^A = \UP^A$) and preserving the hardness of higher levels of the polynomial hierarchy against modular counting classes. Building on the acyclic unique-witness oracle encoding $\GI$ of Gla\ss er and Wechsung (2003), we establish a \emph{Uniform Recursive Switching Theorem} that simultaneously collapses all polynomial-time accessible oracle bits across $O(\log m)$ nested $\GI$-layers to decision trees of quasi-polynomial depth $2^{O(\log^4 m)}$ over a residual free base cube of dimension $R \ge 2^{m - O(\log^5 m)}$, while preserving the all-nonempty base world.
+We study whether eliminating nondeterministic ambiguity necessarily removes computational obstructions at higher levels of the polynomial hierarchy. Building on acyclic unique-witness oracle coding, we construct a recursive restriction mechanism that preserves the all-nonempty base world and the unique-witness constraints while controlling the decision-tree depth of accessible oracle bits on a common residual Boolean cube. An alternating integer functional then forces a disagreement between the empty-row predicate and each fixed-prime modular counting machine.
 
-Combining this recursive projection with an exact alternating dual functional over $\Z$, we prove analytically that there exists an oracle $A$ satisfying $\GI(A)$ such that $\NP^A = \UP^A$ while a single unary language $\mathcal{L}_A \in \SigTwo{}^{,A}$ lies outside $\bigcup_{p\text{ prime}} \Modp^A$. Moreover, the set of such separating oracles is a dense $G_\delta$ in the compact space $X_{\GI}$ of $\GI$-compatible oracles. For multilinear algebraic oracle access in the framework of Aaronson and Wigderson (2009), this yields an unconditional separation between fixed-characteristic access (even over exponentially growing extension fields $\F_{p^k}$) and multi-characteristic access: $\mathcal{L}_A \in (\SigTwo{}^{,A} \cap \Pcl^{\widetilde{A}[\mathrm{poly}]}) \setminus \bigcup_{p\text{ prime}} \Pcl^{\widetilde{A}^{[p]}}$. Selected combinatorial, algebraic, and finite-bridge components of the proof are machine-verified in seven zero-import Lean~4.36.0 modules (45 audited theorems, zero forbidden axioms); the measure-theoretic induction and infinite oracle diagonalization remain analytic.
+We obtain an oracle $A$ with $\NP^A=\UP^A$ and a single unary language $\LA\in\SigTwo\setminus\bigcup_{p\ \mathrm{prime}}\Modp^A$. The separating oracles form a dense $G_\delta$ in the unique-witness space associated with an explicitly specified machine numbering. The construction preserves any compatible finite prefix and gives arbitrarily late unary errors against every fixed polynomially clocked modular machine.
+
+The finite weighted switching construction, joint witness selection, uniform numerical feasibility, prime admission, simultaneous diagonalization, and the concrete operational-machine theorem are formalized in a cumulative zero-import Lean~4.36.0 development with 1,093 audited theorem declarations. The transfer to conventional oracle Turing machines uses two explicit analytically justified interfaces: count-preserving simulation of each fixed polynomially clocked machine and ordinary polynomial-time realization of its unique-suffix verifier. Lean verifies their composition, rather than a general multitape compiler. We also give analytic consequences for deterministic fixed-characteristic, variable-characteristic, and randomized multilinear oracle access. The result is relativized; it does not settle the unrelativized $\Pcl$ versus $\NP$ problem or the infinitude of the polynomial hierarchy under $\NP=\UP$.
 \end{abstract}
+\noindent\textbf{Keywords:} oracle complexity; unambiguous nondeterminism; switching lemmas; modular counting; random restrictions; formal verification.
 
 \section{Introduction}
+The equality $\NP=\UP$ asks whether nondeterministic acceptance can always be organized without ambiguity: on each positive instance, exactly one computation accepts. In the relativized setting, Grochow~\cite{Grochow2023}, Open Question~1.2, asks whether there is an oracle relative to which $\NP=\UP$ and the polynomial hierarchy is infinite. The difficulty is that coding unique witnesses may supply additional computational power and destroy the very higher-level obstruction that one seeks to preserve.
 
-Whether unambiguous nondeterminism ($\NP = \UP$) forces a collapse of the polynomial hierarchy is a long-standing structural question in complexity theory. In the relativized setting, Grochow~\cite{Grochow2023} highlights as Open Question~1.2 the problem of constructing an oracle $A$ relative to which $\NP^A = \UP^A$ while $\PH^A$ is infinite, noting that constructions enforcing unique witnesses tend to cause unintended collapses of higher quantifier levels.
+In any world with $\NP^A=\UP^A$, counting accepting paths modulo a fixed prime $p$ already suffices to decide every $\NP^A$ language. Indeed the count of an unambiguous machine is either zero or one. Moreover, deterministic polynomial-time access to a fixed-prime modular counting oracle can be absorbed into the same modular class (see Section~\ref{sec:algebra}). Consequently $\DelTwo\subseteq\Modp^A$ for every prime $p$. The second existential level is thus the first level of the polynomial hierarchy at which the separation considered here can occur.
 
-Under $\NP^A = \UP^A$, every language in $\NP^A$ is decided by a nondeterministic polynomial-time machine with at most one accepting path on every input, which immediately forces $\NP^A \subseteq \Modp^A$ for every prime $p$. Consequently, classical oracle separations of $\NP$ from modular counting classes cannot occur inside any world with $\NP^A = \UP^A$; furthermore, since $\Pcl^{\Modp^A} = \Modp^A$ for every prime $p$, the entire class $\Delta_2^{\Pcl,A} = \Pcl^{\NP^A}$ also collapses into $\Modp^A$. Thus $\SigTwo{}^{,A}$ is the \emph{exact minimal level} of the polynomial hierarchy where a separation from fixed-prime modular counting is possible under $\NP^A = \UP^A$.
+The target throughout this paper is the following fixed schema, defined for every binary-string oracle $A$:
+\begin{equation}\label{eq:target}
+ \LA=\{1^m:\exists u\in\bits^m\ \forall v\in\bits^m,\ A(0uv)=0\}.
+\end{equation}
+Its membership predicate has one existential and one universal block and makes a single query once the two quantified words have been specified. No singleton condition on the odd-length portion of an arbitrary oracle is part of the definition of $\LA$.
 
-\takeaway{Main Result}{We prove analytically that there exists an oracle $A$ satisfying the acyclic unique-witness invariant $\GI$ such that $\NP^A = \UP^A$ and $\SigTwo{}^{,A} \not\subseteq \bigcup_{p\text{ prime}} \Modp^A$ via a single unary language $\mathcal{L}_A$, and that such oracles form a dense $G_\delta$ in $X_{\GI}$.}
-
-\textbf{Relation to prior work.} The unique-witness coding $\GI$ on even lengths coupled with free odd lengths is not new: it has a direct predecessor in Gla\ss er and Wechsung~\cite{GlasserWechsung2003}, who used acyclic witness preservation to separate $\mathrm{min\text{-}P}^A$ from $\SharpP^A$ under $\NP^A = \UP^A$. On the switching side, large-alphabet random restrictions with staged disclosure were developed by Hirahara and Nanashima~\cite{HiraharaNanashima2021}. Our technical contribution is a recursive switching architecture that preserves both $\GI$ and the all-nonempty base world while controlling the \emph{exact} algebraic degree of all accessible oracle bits across $O(\log m)$ recursive layers, without requiring global compression of positive guard profiles.
-
-\textbf{Epistemic scope.} This work does not resolve Grochow's open question on the infinitude of $\PH^A$ under $\NP^A = \UP^A$, nor does it resolve unrelativized $\Pcl$ vs.\ $\NP$~\cite{Cook2000,RazborovRudich1997}. Seven zero-import Lean~4.36.0 modules (Appendix) machine-verify selected combinatorial, algebraic, and finite-bridge components (45 theorems, zero \texttt{sorryAx}, zero \texttt{Classical.choice}); the probabilistic induction over finite restrictions and the Baire-category oracle construction are proved analytically.
-
-\section{Preliminaries and the Acyclic $\GI$ Oracle Model}
-
-For an oracle $A \subseteq \{0,1\}^*$, write $A_m : \{0,1\}^m \to \{0,1\}$ for its restriction to strings of length $m$. Let $K^A$ be the canonical $\NP^A$-complete language of tuples $\mathrm{encode}(i, u, t) = 0^i 1\, 0^{|u|} 1\, u\, 1^t$ such that the $i$-th nondeterministic oracle Turing machine $N_i^A$ accepts $u$ within $t$ steps. Because $|\mathrm{encode}(i, u, t)| = i + 2|u| + t + 2 > t$, every oracle query $q$ made during the simulation satisfies the \emph{strict acyclicity condition} $|q| < r$ where $r = |\mathrm{encode}(i, u, t)|$.
-
-\begin{definition}[Unique-witness invariant $\GI$ \cite{GlasserWechsung2003}]
-An oracle $A$ satisfies $\GI$ (written $A \in X_{\GI}$) if for every $r \ge 1$ and every $x \in \{0,1\}^r$,
+\begin{theorem}[Main separation]\label{thm:main}
+There is a binary-string oracle $A$ such that, for conventional polynomially clocked oracle Turing machines,
 \[
-  \sum_{y \in \{0,1\}^r} A_{2r}(x, y) = K^A(x) \in \{0,1\}.
+ \NP^A=\UP^A,\qquad
+ \LA\in\SigTwo\setminus\bigcup_{p\ \mathrm{prime}}\Modp^A.
 \]
-\end{definition}
-
-When $A \in X_{\GI}$, deciding $x \in K^A$ reduces to guessing the unique witness $y \in \{0,1\}^r$ with $A_{2r}(x, y) = 1$, so $\NP^A = \UP^A$. Moreover, $X_{\GI}$ is a closed (hence compact, completely metrizable) subspace of Cantor space $\{0,1\}^{\mathbb{N}}$, because each $\GI$ constraint at length $2r$ depends only on finitely many bits at lengths $\le 2r$.
-
-For diagonalization at a free odd length $n = 2m + 1$, we view the half-slice $A_n(0uv)$ ($u, v \in \{0,1\}^m$) as an $N \times L$ Boolean matrix with $N = L = 2^m$ in which every row contains at most one~$1$. Define the unary target language
-\[
-  \mathcal{L}_A = \bigl\{\, 1^m : \exists u \in \{0,1\}^m\; \forall v \in \{0,1\}^m,\; A_{2m+1}(0uv) = 0 \,\bigr\} \in \SigTwo{}^{,A}.
-\]
-Setting $b_u = \mathbf{1}[\forall v,\, A_{2m+1}(0uv) = 0]$ turns $\mathcal{L}_A(1^m)$ into $\OR_N(b) = \bigvee_{u} b_u$, where $b = 0^N$ is the all-nonempty base world.
-
-\section{Singleton-Preserving Switching Lemma}
-
-Ordinary H\aa stad switching restrictions~\cite{Hastad1986} fix variables to both $0$ and $1$, which would destroy the all-nonempty world $b = 0^N$. To preserve $b = 0^N$ and row uniqueness simultaneously, we introduce a one-sided projection over row states $\{E, U_j, S_j\}$ ($j \in [L]$): $U_j$ fixes a unique marker at position $j$ ($b_u = 0$), $S_j$ leaves row $u$ free between empty ($b_u = 1$) and marker at $j$ ($b_u = 0$), and $E$ denotes an empty row. Crucially, $E$ is \emph{never} sampled by the projection $\rho$; it appears solely in an auxiliary encoding measure $\mathcal{Q}$.
-
-Let $\mathcal{P}$ sample each row independently as $S_j$ with probability $p/L$ and $U_j$ with probability $(1-p)/L$. Define the auxiliary measure $\mathcal{Q}$ by $\mathcal{Q}(E) = 1/L$, $\mathcal{Q}(U_j) = (1 - p - 1/L)/L$, and $\mathcal{Q}(S_j) = p/L$.
-
-\begin{theorem}[Singleton-Preserving Switching Lemma]
-\label{thm:singleton-switching}
-Let $F$ be a normalized DNF of width at most $w$ over an $N \times L$ singleton-constrained matrix. Suppose $p + 1/L \le 1/2$, $(1 - p)L \ge N/2 + 1$, and $8pw^2 < 1$. Then the canonical decision tree depth $\CDT(F|_\rho)$ satisfies
-\[
-  \Prb_{\rho \sim \mathcal{P}}\bigl[\CDT(F|_\rho) \ge s\bigr]
-  \le e^2 \frac{(8pw^2)^s}{1 - 8pw^2}.
-\]
-In particular, for $p = \frac{1}{32w^2}$ we have $\Prb_\rho[\CDT(F|_\rho) \ge s] \le \frac{4e^2}{3}\, 4^{-s}$.
+More precisely, relative to the concrete unique-witness space $\Xspace$ defined in Section~\ref{sec:model}, every compatible finite prefix has an extension with these properties. The extension defeats each fixed polynomially clocked modular machine, at each fixed prime modulus, on arbitrarily large unary inputs. The separating set is a dense $G_\delta$ in $\Xspace$.
 \end{theorem}
 
-\begin{proof}
-Order the terms of $F$. Given $\rho$ with $\CDT(F|_\rho) \ge s$, follow the canonical branch of length $t \in [s, s+w-1]$ stopping after the first block reaching depth $\ge s$. At each block, let $\tau$ be the first non-zero term under the current partial restriction. Replace only those free rows $S_j$ on which $\tau$ actually depends under the current partial restriction by their satisfying specialization: $S_j \mapsto U_j$ if $u$ appears positively in $\tau$, and $S_j \mapsto E$ if $u$ appears only negatively in $\tau$. (By normalization and singleton uniqueness, no row has conflicting literals in $\tau$.)
+The proof separates three tasks: (i) construction of a finite law of compatible restrictions, with a large common residual cube and shallow representations of the accessible bits; (ii) a modular counting obstruction and constructive accumulation of finite errors; and (iii) a counted semantic transfer from the concrete operational universe to ordinary machines. The first two tasks and the concrete-machine theorem are verified in Lean, including the uniform existence of sufficiently large numerical certificates. The final conventional-machine realizations are proved analytically in Section~\ref{sec:transfer}; their logical composition with the kernel is verified.
 
-In the negative case $S_j \mapsto E$, the address $j$ must match one of the at most $w$ negative literals of $\tau$ on row $u$, so $j$ is encoded by an index in $[w]$. Recording the row's position in $\tau$ ($\le w$), the negative-literal index ($\le w$), the actual CDT branch bit ($2$), and the end-of-block bit ($2$) uses at most $4w^2$ auxiliary symbols per replaced row.
+\paragraph{Relation to prior work.}
+The even/odd unique-witness construction is due to the approach of Gla\ss er and Wechsung~\cite{GlasserWechsung2003}. Their Theorem~5 establishes a function-class separation under $\NP=\UP$, and their Corollary~4 and Theorem~8 already give oracles with $\NP=\UP\ne\coNP$. Neither the unique-marker coding itself nor first-level noncollapse is claimed as a new contribution. Classical switching lemmas originate in circuit complexity~\cite{Hastad1986}; large-alphabet restrictions with staged disclosure are also used by Hirahara and Nanashima~\cite{HiraharaNanashima2021}. The contribution proposed here is a recursive restriction mechanism that retains the unique-witness constraints and the all-nonempty base world while controlling the accessible bits together, and its application to one language outside every individual fixed-prime modular counting class. The proofs below describe the mechanism with the conservative budgets used by the verified development.
 
-\emph{Invertibility.} Every replacement $S_j \mapsto U_j$ or $S_j \mapsto E$ is a valid specialization of $S_j$, so every term preceding $\tau$ (identically $0$ under the current restriction) remains identically $0$, while $\tau$ becomes identically $1$. Decoding therefore recovers $\tau$ uniquely as the first satisfied term, restores its free rows and actual branch bits from the auxiliary code, and proceeds inductively to the next block.
+\paragraph{Scope.}
+The theorem is a relativized existence result, not a nonrelativizing solution of $\Pcl$ versus $\NP$~\cite{BakerGillSolovay1975,Cook2000}, and it does not establish an infinite polynomial hierarchy under $\NP=\UP$. In particular, separation from every single fixed prime is not automatically separation from a machine combining multiple characteristics. No independent scientific peer review of the proof or exhaustive priority determination is claimed.
 
-\emph{Weight ratio.} On any unchanged $S_j$, $\mathcal{P}(S_j)/\mathcal{Q}(S_j) = 1$. On any replaced row, $p + 1/L \le 1/2$ implies $\mathcal{P}(S_j)/\mathcal{Q}(U_j) = \frac{p}{1 - p - 1/L} \le 2p$ and $\mathcal{P}(S_j)/\mathcal{Q}(E) = p \le 2p$. On at most $N$ unchanged $U_j$ rows, $(1-p)L \ge N/2 + 1$ yields $\bigl(\frac{1-p}{1-p-1/L}\bigr)^N \le e^2$. Thus $\mathcal{P}(\rho) \le e^2 (2p)^t \mathcal{Q}(\eta)$. Summing over all $t \in [s, s+w-1]$ and $(4w^2)^t$ auxiliary codes gives the bound.
-\end{proof}
+\paragraph{Organization of the paper.}
+Sections~\ref{sec:model}--\ref{sec:diagonal} develop the concrete operational model, recursive switching, numerical feasibility, and simultaneous diagonalization, with the principal finite and operational claims supported by the verified Lean kernel. Section~\ref{sec:transfer} gives the analytic conventional-machine realizations and their verified composition. Section~\ref{sec:algebra} derives analytic hierarchy and algebraic-access consequences. Appendix~\ref{app:verification} identifies the exact formal witnesses and replay artifacts.
 
-Applying a union bound over $H$ DNFs of width $\le w$ together with a Chernoff bound on the number of free rows $R$ yields a single projection with $R \ge \frac{N}{64w^2}$ and $\max_{i \le H} \CDT(F_i|_\rho) < s = O(\log H)$.
+\section{A concrete acyclic unique-witness space}\label{sec:model}
+\subsection{Counted, clocked computations}
+A finite clocked binary-branching operational computation is built from accepting and rejecting halts, deterministic steps, binary forks, and queries to $A$ with two answer-dependent successors. Every nonhalt action consumes one tick. A halted configuration is recognized at remaining clock zero; a nonhalt at zero rejects. The accepting count is defined recursively: a halt contributes $0$ or $1$, a deterministic step follows its successor, a fork adds both counts, and a query follows the branch specified by the oracle. Two occurrences of the same successor are still two distinct alternatives.
 
-\section{Persistent Marker Knowledge and Trace Capture}
+A program has a designated nonnegative query-tape length bound $\tau(c)$ on each configuration $c$. Its initial configuration has $\tau=0$, each nonhalt successor has bound at most $\tau(c)+1$, and a query word at $c$ has length at most $\tau(c)$. This local condition holds on both branches of a fork or query, including branches not reached by a particular oracle. Induction on the remaining clock proves that every query made from an initial configuration within $t$ actions has length at most $t$. We use this strong, oracle-independent clock condition.
 
-Extending Theorem~\ref{thm:singleton-switching} across recursive $\GI$-layers faces two obstacles: negative literals on upper coded rows $A_{j,x}(y) = K_{j,x}(A_{<j})\mathbf{1}[y = g_{j,x}]$ cannot be fixed to empty without violating $\GI$, and mixed terms can use positive literals as guards to aim negative queries at hidden markers. We resolve both via persistent marker memory and trace capture.
+\subsection{Finite tables and their numbering}
+To make the oracle space definite, fix the concrete operational universe of the verified source, denoted there by \ttn{g9bUniverse}. Here is its mathematical specification. A native table is a finite list of instructions; the program counter starts at zero. There is a two-way work tape with blank symbol $0$ and binary input represented by symbols $1,2$, and a separate initially empty binary query word. The work tape can be represented by two stacks at the current head. Native instructions, encoded by lists of natural-number tokens, are given in Table~\ref{tab:opcodes}. A query does not implicitly change the word. An absent or malformed instruction rejects. An explicit list of nondeterministic successors is summed with multiplicity, with the empty list contributing zero.
 
-Fix a layer $h$ with independent uniform markers $g_{h,x} \in [L]$ and a normalized signed DNF $F$ of width $\le w$. Maintain a set $U$ of known true layer-$h$ markers $(x, g_{h,x})$ with $K_{h,x} = 1$, initially $U_0 = \varnothing$. In round $r$:
-\begin{enumerate}
-  \item Select the first term $\tau_r$ of $F$ that is positive-active and not blocked by any marker in $U_{r-1}$;
-  \item Add all positive layer-$h$ markers of $\tau_r$ to $U$;
-  \item Scan the negative layer-$h$ literals of $\tau_r$ in order; if none is an actual blocker ($g_{h,x} = y$ and $K_{h,x} = 1$), return $1$; otherwise add the first actual blocker $(x_r^*, y_r^*)$ to $U$ to form $U_r$.
-\end{enumerate}
-If no eligible term exists, return $0$.
-
-\begin{lemma}[Role Disjointness]
-\label{lem:role-disjoint}
-Over the first $s$ blocking rounds, let $B$ be the set of newly discovered blockers $x_r^*$ and let $P$ be the set of layer-$h$ rows \emph{first} revealed positively (i.e., not already in $U_{r-1}$). Then $|B| = s$ (all blockers are distinct), $|P| \le ws$, and $B \cap P = \varnothing$.
-\end{lemma}
-
-\begin{proof}
-If $x_r^*$ had been discovered as a blocker or revealed positively in a prior round $r' < r$, then $(x_r^*, g_{h,x_r^*}) \in U_{r-1}$, contradicting that $\tau_r$ is not blocked by $U_{r-1}$. It cannot appear positively in $\tau_r$ itself by normalization. If $x_r^*$ is used positively in a later round $r' > r$, it is already in $U_{r'-1}$ and therefore excluded from $P$.
-\end{proof}
-
-\begin{theorem}[Trace Capture]
-\label{thm:trace-capture}
-Independently place each layer-$h$ row into a hidden set $R_{\mathrm{hid}}$ with probability $\theta = \frac{1}{w+1}$ and into $R_{\mathrm{ext}}$ otherwise. Define the restricted process that knows only $g_h|_{R_{\mathrm{ext}}}$ initially, allows positive search only over terms whose positive layer-$h$ rows lie in $R_{\mathrm{ext}} \cup \mathrm{rows}(U)$, and aborts if the first actual blocker lies in $R_{\mathrm{ext}}$. Whenever $B \subseteq R_{\mathrm{hid}}$ and $P \subseteq R_{\mathrm{ext}}$ (which occurs with probability at least $q^s$ for $q = \theta(1-\theta)^w \ge \frac{1}{e(w+1)}$), the restricted process reproduces the exact same $s$ blocking rounds and final state $U_s$.
-\end{theorem}
-
-\begin{proof}
-By induction on $r \le s$, assume $U_{r-1}^{\mathrm{restr}} = U_{r-1}$. Every term allowed by the restricted process is also eligible in the original process, so no term before $\tau_r$ can be selected. Conversely, every positive layer-$h$ row of $\tau_r$ either lies in $\mathrm{rows}(U_{r-1})$ or is revealed positively for the first time and hence lies in $P \subseteq R_{\mathrm{ext}}$; thus $\tau_r$ is selected. Its first actual blocker $x_r^*$ lies in $B \subseteq R_{\mathrm{hid}}$, so the restricted process does not abort and produces $U_r^{\mathrm{restr}} = U_r$.
-\end{proof}
-
-Notice that the restricted eligibility predicate at round $r$ never inspects $g_{h,x}$ for any unrevealed hidden row $x \in R_{\mathrm{hid}} \setminus \mathrm{rows}(U)$. To eliminate the exponential union bound over base worlds $b \in \{0,1\}^R$, we apply an auxiliary $0$-only restriction $\sigma$ of density $p = \frac{1}{4a}$.
-
-\begin{lemma}[Adaptive Reachable-Branch Bound]
-\label{lem:reachable-branch}
-Suppose each round of the restricted process makes at most $a$ queries to base variables $b$ and at most $w$ address checks to unrevealed markers in $R_{\mathrm{hid}}$. Under an independent $0$-only restriction $\sigma$ with free probability $p = \frac{1}{4a}$ and $sw \le L/2$,
-\[
-  \Prb_{\sigma,\, g_h|_{R_{\mathrm{hid}}}}\bigl[\exists b \in \mathrm{Cube}(\sigma) : \text{process completes } s \text{ blocking rounds}\bigr]
-  \le \left(\frac{4w}{L}\right)^s.
-\]
-\end{lemma}
-
-\begin{proof}
-Fix $g_{\mathrm{hid}} = g_h|_{R_{\mathrm{hid}}}$. A winning base transcript $\pi$ querying $d \le sa$ distinct base variables with $u$ ones is reachable after $\sigma$ with probability $p^u$. Under the auxiliary product distribution $\tilde{b}$ with $\Prb[\tilde{b}_i = 1] = \frac{p}{1+p}$ and $\Prb[\tilde{b}_i = 0] = \frac{1}{1+p}$, the same transcript has probability $\frac{p^u}{(1+p)^d} \ge \frac{p^u}{(1+p)^{sa}}$. Summing over all winning leaves and taking expectations over $g_{\mathrm{hid}}$ gives
-\[
-  \Prb[\exists b : \text{wins}] \le \E[\#\text{reachable winning leaves}]
-  \le (1+p)^{sa}\, \Prb_{\tilde{b}, g_{\mathrm{hid}}}[\text{wins on } (\tilde{b}, g_{\mathrm{hid}})].
-\]
-For any fixed $\tilde{b}$, the process is deterministic in $g_{\mathrm{hid}}$; each blocking round discovers a brand-new hidden marker after at most $w$ checks (at most $sw$ non-matches excluded), succeeding with probability $\le \frac{w}{L - sw} \le \frac{2w}{L}$. Since $(1+p)^a \le e^{1/4} < 2$, the product is at most $(4w/L)^s$.
-\end{proof}
-
-\section{Uniform Recursive Switching}
-
-To compose Theorem~\ref{thm:trace-capture} across $h$ nested $\GI$-layers without re-expanding all DNFs back to raw base bits, we replace base expansion by \emph{recursive prefix binary search}. Given an ordered DNF $F = \bigvee_{i=1}^M \tau_i$ of width $\le w$ over layers $\le h$, for each memory $U$ and prefix index $j \le M$, define the prefix predicate
-\[
-  P_{U,j} = \bigl[\,\exists i \le j : \tau_i \text{ is positive-active and not blocked by } U\,\bigr].
-\]
-Fixing the accessible layer-$h$ markers and substituting the DNF definitions $K_{h,x}$ (width $\le T$ over layers $< h$) for positive layer-$h$ literals turns each $P_{U,j}$ into a signed DNF over layers $< h$ of width at most $w' = wT$. Since normalizing terms over $B$ oracle bits yields $M \le M_{\max} := (2B+1)^w$, finding the first eligible term takes at most $v_{\max} := 1 + \lceil \log_2(M_{\max}+1) \rceil$ binary-search queries to $P_{U,j}$ (independent of the specific formula $F$).
-
-\begin{theorem}[Uniform Recursive Switching]
-\label{thm:recursive-switching}
-Consider an $h$-layer acyclic tower over an $N \times L_0$ base singleton matrix, with layer-$j$ kernels of DNF width $\le T$ over layers $< j$, independent uniform markers on $\ge L$ positions per coded row, and at most $B$ total oracle bits. For any parameter tuple $(N, L_0, L, B, T, h, H, w, \delta)$ satisfying the base switching conditions $p_0 + 1/L_0 \le 1/2$, $(1-p_0)L_0 \ge N/2 + 1$ (where $p_0 = \frac{1}{32 w_0^2}$) and the inductive margin conditions $s_j w_j \le L/2$, $4w_j/(q_j L) \le 1/2$ at every layer $j \ge 1$, there is a random $0$-only base projection $\rho_{\le h}$ whose distribution depends \emph{only} on $(N, L, B, T, h, H, w, \delta)$ (not on the specific formulas) such that for every family $\mathcal{F}$ of at most $H$ signed DNFs of width $\le w$,
-\[
-  \Prb_{\rho_{\le h},\, g_{\le h}}\bigl[\exists F \in \mathcal{F} : \DT(F|_{\rho_{\le h}, g_{\le h}}) > d_h\bigr] < \delta.
-\]
-\end{theorem}
-
-\begin{proof}
-We induct on $h$. The base case $h = 0$ is Theorem~\ref{thm:singleton-switching} with $p_0 = \frac{1}{32w_0^2}$ and $d_0 = O(\log H_0 + \log(1/\delta_0) + 1)$.
-
-For the step $h-1 \to h$, set the universal bounds $M_{\max} = (2B+1)^w$ and $v_{\max} = 1 + \lceil \log_2(M_{\max}+1) \rceil$, together with $s = \lceil \log_2(4H/\delta)\rceil$, $\theta = \frac{1}{w+1}$, and $q = \theta(1-\theta)^w$. Along $s$ rounds, $|U| \le (w+1)s$, so the auxiliary lower-layer family has size at most $H' = B + H(M_{\max}+1)(B+1)^{(w+1)s}$, width $w' = wT$, and error budget $\delta' = \frac{\delta q^s}{4}$. Let $(\rho_{<h}, g_{<h})$ be the universal distribution from the induction hypothesis yielding depth $d'$, and let $\sigma_h$ be an independent $0$-only restriction of density $p_h = \frac{1}{4a}$ where $a = (v_{\max} + w)d'$ (depending strictly on the parameters, not on the specific formulas in $\mathcal{F}$).
-
-\emph{Event A (blocking-round bound).} Condition on $(R_{\mathrm{hid}}, g_h|_{R_{\mathrm{ext}}})$. The restricted prefix family has size $\le H'$, width $\le w'$, and is independent of $(\rho_{<h}, g_{<h}, \sigma_h, g_h|_{R_{\mathrm{hid}}})$. By the induction hypothesis and Lemma~\ref{lem:reachable-branch}, the probability of reproducing $s$ blocking rounds is at most $\delta' + H(4w/L)^s$. By Theorem~\ref{thm:trace-capture} and independence of $R_{\mathrm{hid}}$,
-\[
-  \Prb[\mathrm{Bad}_A] \le q^{-s}\delta' + H\left(\frac{4w}{qL}\right)^s \le \frac{\delta}{4} + \frac{\delta}{4} = \frac{\delta}{2}.
-\]
-
-\emph{Event B (exact unrestricted search).} Condition on all markers $g_h$. The full unrestricted prefix family also has size $\le H'$ and width $\le w'$, and is independent of $(\rho_{<h}, g_{<h})$. By universality of the lower distribution, $\Prb[\mathrm{Bad}_B] \le \delta' \le \frac{\delta}{4}$. Since $\sigma_h$ only restricts the cube, it never increases tree depth.
-
-On the intersection $\overline{\mathrm{Bad}_A} \cap \overline{\mathrm{Bad}_B}$ (which fails with probability $< \frac{3\delta}{4} < \delta$), the full algorithm finishes in at most $s - 1$ blocking rounds plus at most $1$ final accepting/rejecting round, each costing at most $(v_{\max} + w)d'$ base queries, giving $d_h \le s(v_{\max} + w)d'$.
-\end{proof}
-
-\textbf{Quantitative closure for $\GI$.} For a fixed polynomial time bound $T = \mathrm{poly}(m)$ and free odd length $n = 2m+1$, fix all lengths $< n$, fix all coded even lengths $2r \in (n, 2n)$ (whose kernels only query lengths $< r < n$ and are therefore independent of $A_n$), and fix all non-coded odd lengths in $(n, T]$ as well as $A_n(1\cdots)$ to~$0$. Partition coded even lengths in $[2n, T]$ into $h = O(\log m)$ ranges $I_j = [2^j n, 2^{j+1} n)$ ($j \ge 1$). For any $2r \in I_j$, strict acyclicity gives $|q| < r < 2^j n$, so no intra-range dependencies occur, and $L = 2^r \ge 2^{2m+1} > 2^m$. Define $C_j := 1 + \log_2 H_j + \log_2(1/\delta_j)$ and total survival density $p_* := \prod_{j=0}^h p_j$. From the inductive parameter updates, $w_{j-1} = T w_j$ and $C_{j-1} = O\bigl(C_j (w_j + 1)(T + 1)\bigr)$. Tracking these recurrences across $h = O(\log m)$ ranges yields:
-\[
-  \max_j w_j \le 2^{O(\log^2 m)},\quad
-  C_j, s_j, v_j \le 2^{O(\log^3 m)},\quad
-  d_h \le 2^{O(\log^4 m)},\quad
-  \log_2(1/p_*) = O(\log^5 m).
-\]
-By Chernoff's bound, with positive probability all individual oracle bits up to length $T$ have decision-tree depth (hence exact multilinear degree) at most $d_h = 2^{O(\log^4 m)}$ over a residual free base cube of dimension $R \ge 2^{m - O(\log^5 m)}$, while $\mathcal{L}_{A_b}(1^m) = \OR_R(b)$.
-
-\section{Modular Oracle Separations and Baire Genericity}
-
-To separate $\OR_R$ from every fixed-prime modular counting class simultaneously, define the alternating dual functional over $\Z$:
-\[
-  \Lambda_R(f) = \sum_{b \in \{0,1\}^R} (-1)^{|b|} f(b).
-\]
-
-\begin{lemma}[Universal $\mathrm{Mod}_p$ Degree Lower Bound]
-\label{lem:modp-lb}
-For every integer $p \ge 2$, every $R \ge 1$, and every integer polynomial $P(b)$ of degree $d < R$, $P$ cannot agree with $\OR_R$ modulo $p$ on $\{0,1\}^R$.
-\end{lemma}
-
-\begin{proof}
-Every monomial of degree $< R$ omits at least one coordinate $i < R$, so its alternating sum vanishes identically over $\Z$; by linearity, $\Lambda_R(P) = 0$. On the other hand, $\Lambda_1(\OR_1) = 0 - 1 = -1$, and for $R \ge 1$, $\Lambda_{R+1}(\OR_{R+1}) = \Lambda_R(\OR_R) - \Lambda_R(1) = -1 - 0 = -1$. If $P(b) \equiv \OR_R(b) \pmod p$ for all $b \in \{0,1\}^R$, then $0 \equiv \Lambda_R(P) \equiv \Lambda_R(\OR_R) = -1 \pmod p$, contradicting $p \ge 2$.
-\end{proof}
-
-\begin{theorem}[Asymmetric Modular Hierarchy Separation]
-\label{thm:main-sep}
-There exists an oracle $A \in X_{\GI}$ such that $\NP^A = \UP^A$ and
-\[
-  \mathcal{L}_A \in \SigTwo{}^{,A} \setminus \bigcup_{p\text{ prime}} \Modp^A.
-\]
-Moreover, the set $\{A \in X_{\GI} : \mathcal{L}_A \notin \bigcup_{p\text{ prime}} \Modp^A\}$ is a dense $G_\delta$ in $X_{\GI}$.
-\end{theorem}
-
-\begin{proof}
-Enumerate all pairs $(p, M)$ where $p$ is prime and $M$ is a clocked $\Modp$ machine with polynomial time bound $T(m) \ge 2m + 1$. Starting from any admissible finite $\GI$-prefix, choose $n = 2m+1$ sufficiently large that $(p-1) T(m) d_h < R = 2^{m - O(\log^5 m)}$, and apply Theorem~\ref{thm:recursive-switching} to obtain a $\GI$-compatible family $\{A_b : b \in \{0,1\}^R\}$ in which every oracle bit of length $\le T(m)$ has exact degree $\le d_h$ in $b$.
-
-The number of accepting paths of $M^A(1^m)$ is an integer polynomial $C_M(A)$ of degree $\le T(m)$ in the oracle bits. By Fermat's Little Theorem, $C_M(A)^{p-1} \bmod p$ is the exact indicator of $C_M(A) \not\equiv 0 \pmod p$, so on $\{A_b\}$ the machine output is represented modulo $p$ by a polynomial of degree at most $(p-1)T(m)d_h < R$. By Lemma~\ref{lem:modp-lb}, there exists $b^* \in \{0,1\}^R$ such that $M^{A_{b^*}}(1^m) \ne \OR_R(b^*) = \mathcal{L}_{A_{b^*}}(1^m)$. Fixing $A_{b^*}$ up to length $T(m)$ (which exceeds $2m+1$ and therefore also freezes $\mathcal{L}_{A_{b^*}}(1^m)$) permanently diagonalizes against $(p, M)$ while preserving $\GI$.
-
-For each $(p, M)$, the set $U_{p,M} = \{A \in X_{\GI} : \exists m,\, M^A(1^m) \ne \mathcal{L}_A(1^m)\}$ is open (membership depends on finitely many oracle bits) and dense in $X_{\GI}$ by the construction above. Since $X_{\GI}$ is compact Hausdorff, the Baire Category Theorem yields that $\bigcap_{p,M} U_{p,M}$ is a dense $G_\delta$.
-\end{proof}
-
-\section{Consequences for Multilinear Algebraic Access}
-
-In the algebrization framework of Aaronson and Wigderson~\cite{AaronsonWigderson2009} (see also recent multilinear barriers in Chen, Hu, and Ren~\cite{ChenHuRen2026}), let $\widetilde{A}_{\F_q}$ denote the unique multilinear extension of $A$ over a finite field $\F_q$. Under $\GI$ with our subcube-preserving encoding $\mathrm{encode}(i, u, t)$, setting hidden coordinates to $1/2 \in \F_p$ ($p$ odd prime) recovers the multilinear extension $\widetilde{K}_{r,\F_p}(z) = 2^r \widetilde{A}_{2r,\F_p}(z, \tfrac12, \dots, \tfrac12)$, which yields exact counting characterizations:
-\[
-  \Pcl^{\widetilde{A}_{\F_3}} = \Modthree^A,
-  \qquad
-  \Pcl^{\widetilde{A}[\mathrm{poly}]} = \Pcl^{\SharpP^A} = \Pcl^{\PP^A} \supseteq \PH^A
-\]
-(the last inclusion by relativized Toda's theorem~\cite{Toda1991}). Now let $\widetilde{A}^{[p]}$ allow multilinear queries over \emph{arbitrary} polynomially representable extension fields $\F_{p^k}$ of a \emph{fixed} prime characteristic $p$.
-
-\begin{corollary}[Characteristic vs.\ Field-Size Separation under $\NP = \UP$]
-\label{cor:char-sep}
-For every oracle $A$ and every fixed prime $p$, $\Pcl^{\widetilde{A}^{[p]}} \subseteq \Modp^A$. Consequently, for every oracle $A$ from Theorem~\ref{thm:main-sep},
-\[
-  \mathcal{L}_A \in \bigl(\SigTwo{}^{,A} \cap \Pcl^{\widetilde{A}[\mathrm{poly}]}\bigr)
-  \setminus \bigcup_{p\text{ prime}} \Pcl^{\widetilde{A}^{[p]}}.
-\]
-\end{corollary}
-
-\begin{proof}
-For any query to $\widetilde{A}_{m,\F_{p^k}}(z)$ ($k \le \mathrm{poly}(n)$), each $\F_p$-coordinate $w_c(x) \in \{0,\dots,p-1\}$ of the Lagrange weight $\prod_j \ell_{x_j}(z_j) \in \F_{p^k}$ is deterministically computable in $\mathrm{poly}(n)$ time. Recovering $\sum_x A_m(x) w_c(x) \bmod p$ takes $p - 1$ queries to $\Modp^A$ per coordinate ($k(p-1) = \mathrm{poly}(n)$ queries total), and $\Pcl^{\Modp^A} = \Modp^A$ by Beigel--Gill closure~\cite{BeigelGill1992}. Combining with Theorem~\ref{thm:main-sep} and $\PH^A \subseteq \Pcl^{\widetilde{A}[\mathrm{poly}]}$ completes the proof.
-\end{proof}
-\textbf{Scope with respect to algebrization.} Corollary~\ref{cor:char-sep} separates fixed-characteristic deterministic algebraic access ($\widetilde{A}^{[p]}$) from multi-characteristic access ($\widetilde{A}[\mathrm{poly}]$); it does not claim a general bypass of the Aaronson--Wigderson algebrization barrier, since $\mathcal{L}_A \in \Pcl^{\widetilde{A}[\mathrm{poly}]}$ (and $\mathcal{L}_A \in \mathsf{RP}^{\widetilde{A}_{\F_3}}$ via Valiant--Vazirani isolation).
-
-
-\begin{remark}[Deterministic vs.\ Randomized Contrast]
-In the randomized setting, Valiant--Vazirani isolation~\cite{ValiantVazirani1986} over $\Modthree^A$ gives $\SigTwo{}^{,A} \subseteq \RP^{\widetilde{A}_{\F_3}}$ under $\GI$, and growing the field size $\F_p \to \F_{p^k}$ yields an exponential speedup via Schwartz--Zippel. Corollary~\ref{cor:char-sep} shows that in the \emph{deterministic} setting, growing the field size at fixed characteristic $p$ gives zero gain against $\SigTwo{}^{,A}$: breaking the barrier requires either randomness or switching prime characteristics.
-\end{remark}
-
-\appendix
-\section{Machine-Verified Lean 4.36.0 Artifacts and Scope Boundaries}
-
-Seven standalone zero-import Lean~4.36.0 modules (\texttt{arm64-apple-darwin24.6.0}) machine-verify the combinatorial, algebraic, and finite-stage bridge cores of Sections~3--6 with \textbf{45/45 audited theorems}, zero errors, zero \texttt{sorryAx}, zero \texttt{ofReduceBool}, and zero \texttt{Classical.choice} (six modules compile with zero warnings; \texttt{TraceCapture.lean} emits 16 non-blocking deprecation warnings on \texttt{if\_pos}/\texttt{if\_neg}).
-
-\begin{table}[!htbp]
-\centering
-\begin{tabularx}{\linewidth}{lXcc}
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
-\textbf{Module} & \textbf{Verified Mathematical Core} & \textbf{Theorems} & \textbf{Axiom-Free} \\
+Token list & Instruction \\
 \midrule
-\texttt{PersistentMarkerKnowledge.lean} & Lemma~\ref{lem:role-disjoint} ($B \cap P = \varnothing$, $|B|=s$, $|P|\le ws$) & 3/3 & 0 \\
-\texttt{TraceCapture.lean} & Theorem~\ref{thm:trace-capture} \& hidden-marker independence & 4/4 & 2 \\
-\texttt{ReachableBranch.lean} & Reachable Leaf Lemma \& Lemma~\ref{lem:reachable-branch} ($\mathbb{N}$-scaled) & 4/4 & 0 \\
-\texttt{SingletonSwitching.lean} & Theorem~\ref{thm:singleton-switching} weights, normalization \& decode & 8/8 & 2 \\
-\texttt{RecursiveSwitching.lean} & Prefix binary search, Event A+B budget, recurrences & 8/8 & 0 \\
-\texttt{ModularSeparation.lean} & $\Lambda_R(\OR_R)=-1$, Lemma~\ref{lem:modp-lb}, Mod-$p$ step & 6/6 & 0 \\
-\texttt{UniformRecursiveBridge.lean} & Finite prob.\ method, \texttt{EvalDTree}$\to$\texttt{Poly}, cube witness $b^*$ & 12/12 & 0 \\
+$[0], [1]$ & Reject, accept, respectively.\\
+$[2,j]$ & Jump to $j$.\\
+$[3,s,l,h]$ & Test scanned symbol $s$; go to $h$ if equal, else $l$.\\
+$[4,s,j]$ & Write $s$; go to $j$.\\
+$[5,j], [6,j]$ & Move left, right, respectively; go to $j$.\\
+$[7,j], [8,j]$ & Append bit $0$, $1$, respectively; go to $j$.\\
+$[9,j]$ & Clear query word; go to $j$.\\
+$[10,l,h]$ & Query the word; select successor $l$ or $h$.\\
+$11::[j_1,\ldots,j_k]$ & Choose one listed successor occurrence.\\
 \bottomrule
 \end{tabularx}
-\caption{Summary of zero-import Lean~4.36.0 verification (all remaining theorems use only core \texttt{propext} / \texttt{Quot.sound}).}
+\caption{The native table model used in the formal development. All indices are zero-based.}\label{tab:opcodes}
 \end{table}
 
-\textbf{Unformalized analytic boundary.} \texttt{UniformRecursiveBridge.lean} formalizes a \emph{conditional} finite-stage bridge (the hypotheses \texttt{good\_GI1}, \texttt{good\_depth}, \texttt{hProb}, and \texttt{hGap} are supplied as parameters, and the Fermat indicator interpretation of $C_M^{p-1} \bmod p$ requires $p$ to be prime as in Theorem~\ref{thm:main-sep}). Measure-theoretic probability over infinite product spaces, Chernoff bounds, the Baire Category Theorem, and the bridge from abstract DNF oracle queries to multi-tape Turing machines are proved analytically in Sections~3--7 and are not formalized in Lean.
+The native time bound stored in a table description is $c(n+1)^e$, where $n$ is the input length and $c,e\in\N$. Compile each native finite choice into a binary chain: a deterministic step enters the list; a fork selects its head or proceeds to the tail; an empty tail rejects. All other nonhalt actions are simulated directly. Store the original remaining native clock in the configuration. For a table $Q$, set
+\[
+ B_Q=1+\max\{\text{length of a choice list in }Q\},
+\]
+where the maximum of an empty set is zero. Every original action consumes at most $B_Q$ binary actions. A pending choice list retains the maximum query-length bound of its successors. Thus the compiled system obeys the local clock condition. It preserves the exact native count at time $t$ at every binary clock $k\ge B_Qt$: induction on $t$ proves this because the selection chain has exactly one continuation for each original list occurrence and its extra tail rejects. At zero native clock the compiler retains the halt/reject convention, so additional binary ticks cannot undo the original cutoff. These are the contracts \ttn{g9b_compile_count} and \ttn{g9b_compile_local}.
+
+In addition to a table description, the universe admits a verification description $(i,c,e)$, whose semantics is specified below. Both descriptions are numbered using the same enumeration. Encode a natural token $j$ by $0^j1$; encode a table description by a leading $0$, then tokens $c,e$, the number of rows, and for each row its token count followed by its tokens. Encode a verifier description by a leading $1$ followed by tokens $i,c,e$. Parsing consumes the indicated lengths exactly; a failed parse or unused trailing data yields an empty rejecting table. Enumerate binary words by increasing length and lexicographic order $0<1$, starting with the empty word. The number of a description is its position in this enumeration. The parser round trip proves every finite description occurs (\ttn{g9b_numbering}). In particular, the index refers to this concrete universe, not to an independently selected enumeration of conventional machines.
+
+\subsection{Row codes and compatibility}
+For any $i,t\in\N$ and binary input $u$, put
+\begin{equation}\label{eq:encode}
+ \enc(i,u,t)=0^i1\,0^{|u|}1\,u\,1^t,
+ \qquad |\enc(i,u,t)|=i+2|u|+t+2.
+\end{equation}
+Read two unary-zero prefixes, consume the indicated input length and then an all-one tail. Re-encoding validates the result. This total parser is injective on valid encodings; malformed strings are rejected. For a row word $x$, let $K_*^A(x)$ be $1$ if the indexed binary operational computation decoded from $x$ accepts within its encoded external clock, and $0$ otherwise, including malformed row codes. Since $t<|x|$, its acceptance count depends only on words strictly shorter than $x$.
+
+A verification description $(i,c,e)$ forms the literal row $x=\enc(i,u,c(|u|+1)^e)$ in its initial state, loads its $r=|x|$ bits into the query word, guesses $r$ suffix bits by binary forks, and makes one query at $xy$. It accepts exactly when the answer is $1$. The operational load takes $r$ actions plus one transition to the guessing state, the guesses $r$ actions, and the ask one action; the exact operational clock is $2r+2$. A decreasing remaining-action rank gives stability at all greater clocks. The initial query word is empty, so the same local discipline holds. The index $i$ in this description refers to the entire universe; initialization constructs the row word, not a recursive run of the indexed program. A conventional implementation must charge for the preparation of the row; this is handled separately in Section~\ref{sec:transfer}.
+
+\begin{definition}[Unique-witness space]\label{def:gi}
+For the above fixed numbering define
+\begin{equation}\label{eq:gi}
+ \Xspace=\left\{A:\bits^*\to\bits:\ \forall r\ge1\ \forall x\in\bits^r,
+ \quad \sum_{y\in\bits^r}A(xy)=K_*^A(x)\right\}.
+\end{equation}
+Compatibility through cut $b$ means that \eqref{eq:gi} holds at every row of length $0<r<b$. The frozen window at this cut is all words $q$ with $|q|<2b$.
+\end{definition}
+This is the concrete $\GI$ space; it imposes a constraint on positive even output lengths, not on odd lengths or the empty word. The strict boundary $|q|<2b$ will be used throughout. A constraint on row $x$ refers only to its finite output row and strictly shorter queries. Hence $\Xspace$ is closed in the product topology on $\bits^{\bits^*}$.
+
+\begin{lemma}[Compatible continuation]\label{lem:complete}
+Every oracle compatible through cut $b$ has a total extension in $\Xspace$ agreeing on all words of length $<2b$.
+\end{lemma}
+\begin{proof}
+Preserve odd words. For $r=b,b+1,\ldots$ with $r>0$, evaluate $K_*^A(x)$ on every row $x$ of length $r$ using the preceding assignment. Assign the unique true suffix $0^r$ if that value is $1$, and assign no true suffix otherwise. Only length $2r$ changes. All kernel queries have length $<r$, so neither the new kernel nor any earlier constraint changes under this operation. Each word is eventually stable. The formal construction also permits the vacuous initial cut $b=0$, assigning zero to the empty word in its first fill; no frozen answer is then affected. It evaluates a word $q$ after $|q|+1$ finite fills, which suffices for stability. The resulting total function agrees with the original window and satisfies every positive row constraint. This also proves nonemptiness of $\Xspace$. The verified contracts are \ttn{g6c_complete_gi} and \ttn{g6c_complete_prefix}.
+\end{proof}
+
+For an oracle in $\Xspace$, guessing a suffix of the correct length and asking $A(xy)$ gives a count of $K_*^A(x)$, not just an equivalent yes/no answer. We do \emph{not} assume that $K_*$ with a variable machine index is uniformly $\NP$-complete for this numbering. Fixed-index reductions will suffice. This distinction is needed because the abstract operational initializer need not have a uniform polynomial cost in the index.
+
+\section{Singleton-preserving switching at the base}\label{sec:base}
+At a fresh odd length $n=2m+1$ reserve the half-slice $A(0uv)$, $u,v\in\bits^m$, a matrix with $N=L_0=2^m$. Only during this finite experiment require at most one true marker per row. For an integer address $j\in[0,L_0)$, $U_j$ denotes a fixed singleton row, $S_j$ denotes the pair of possibilities consisting of that singleton and the empty row, and $E$ denotes the empty row. For $S_j$, the free bit $b_u=0$ selects $U_j$ and $b_u=1$ selects $E$. A sample uses $U$ or $S$ only. In particular it preserves the all-nonempty world $b=0$.
+
+The following integer formulation is convenient for exact finite probabilities. Write $L=L_0$ temporarily. For integers $0\le a\le q$, $q>0$, put
+\[
+ P_0=(q-a)L,\qquad Q_0=P_0-q,\qquad Z=qL^2.
+\]
+Assume $q\le P_0$ and $Q_0>0$. The per-row weights of the sampling law $\mathcal P$ and auxiliary law $\mathcal Q$ are:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+State & $\mathcal P$ weight & $\mathcal Q$ weight\\
+\midrule
+$U_j$ (each $j$) & $P_0$ & $Q_0$\\
+$S_j$ (each $j$) & $aL$ & $aL$\\
+$E$ & $0$ & $qL$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both laws have total row weight $Z$ and take independent products across the $N$ rows. The actual free-row probability is $a/q$. The state $E$ is present only in the auxiliary encoding law. All probabilities below can be written as finite nonnegative integer masses divided by the total mass.
+
+\begin{lemma}[Finite singleton switching]\label{lem:base}
+Let $F$ be a signed DNF of width at most $w\ge1$ on the matrix bits. Remove repeated literals and terms containing opposite signs of the same bit. If $qL\le2Q_0$ and $8aw<q$, then for each nonnegative integer $d$,
+\begin{equation}\label{eq:base-tail}
+ \Pr_{\mathcal P}\bigl[\text{canonical depth of }F>d\bigr]
+ \le \left(\frac{P_0}{Q_0}\right)^N
+       \frac{(8aw/q)^{d+1}}{1-8aw/q}.
+\end{equation}
+Hence for a family of at most $H$ such DNFs the probability that some member lacks a correct decision tree of depth at most $d$ on the residual cube is bounded by $H$ times the right side. The law is independent of the chosen family.
+\end{lemma}
+\begin{proof}
+Order terms and literals. For a current restriction, a literal has a fixed truth value or is unresolved. An unresolved literal on a row must refer to its free marker's address. Select the first possible term (one with no fixed-false literal), querying each unresolved row of that term once. If there is no possible term, reject; if it has no unresolved rows, accept. Along any branch, proceed with the actual answers. This canonical procedure has a finite decision tree, since every nonterminal block removes at least one free row.
+
+For a restriction with canonical depth at least $s=d+1$, select a deepest branch with deterministic tie-breaking, and stop after the first complete block reaching at least $s$ distinct row queries. The number $t$ queried lies in $[s,s+w-1]$. Encode the trace by recursively encoding the later blocks and overwriting the rows of the current block by the refinements that satisfy its selected term: $U_j$ for a positive unresolved literal and $E$ for a negative unresolved literal. Distinct unresolved literals on the same row must refer to the same address and have the same sign; under normalization they are a single literal. Thus all refinements are consistent. Alongside the resulting auxiliary restriction, store for each queried row the literal slot in its block's term (at most $w$ choices), the actual branch bit, and an end-of-block bit. There are at most $(4w)^t$ codes.
+
+For invertibility, at the first encoded block the overwritten restriction refines the original current restriction, and its selected term is identically true. Earlier terms were impossible and remain impossible under refinement. Thus the decoder finds the first true term, reads its specified literal slots, recovers the corresponding $S_j$ addresses from those literals (also when the encoded row is $E$), and patches the actual branch states to decode the next block. On return it restores the $S_j$ states. Induction on the number of blocks proves a round trip, hence injectivity into pairs of auxiliary restrictions and codes. This reverse-recursive overwriting order is essential; independent arbitrary changes of different blocks are not the decoder.
+
+For each changed row, the ratio of actual to auxiliary weight is at most $2a/q$: for $S_j\mapsto U_j$ use $aL/Q_0\le2a/q$, and for $S_j\mapsto E$ the ratio is $a/q$. Unchanged $S$ rows have the same weight; unchanged $U$ rows have ratio $P_0/Q_0$. Consequently, summing over auxiliary images and their codes, the probability of a selected trace of length $t$ is at most $(P_0/Q_0)^N(8aw/q)^t$. Sum over $t=s,\ldots,s+w-1$ and bound by the geometric tail to obtain \eqref{eq:base-tail}. Tree compression replaces fixed coordinates by their known branches and preserves evaluation on the short cube without increasing depth. The final family assertion follows by a union bound, not by selecting one restriction for all possible families.
+\end{proof}
+
+The checked version uses the linear-in-$w$ coefficient $8aw$ in the cleared-denominator inequality \ttn{switching_tail_bound}. It proves the exact packing and decoding, distinct queried rows, weight transport, finite geometric composition, and the tree semantics. In particular, the proof does not require the auxiliary measure itself to satisfy the all-nonempty condition.
+
+\section{Marker memory, capture, and reachable traces}\label{sec:layer}
+A coded layer consists of rows $r$ with finite address domains $D_r$, each of size at least $L$. Let $K_r$ be a fixed signed DNF of width at most $T$ in the earlier-layer bits. With a uniform independent marker $g_r\in D_r$, the actual bit at address $a$ is
+\begin{equation}\label{eq:active}
+ V(r,a)=K_r(V_{<})\,\ind{g_r=a}.
+\end{equation}
+Thus an active row has one true bit and an inactive row has none. An arbitrary upper-layer DNF is written as a list of terms $(\mathrm{lower},\mathrm{pos},\mathrm{neg})$, where the latter two lists contain positive and negative upper address pairs. Normalize by removing duplicate literals, opposite signs of the same bit, and terms requiring two different positive markers in a singleton row. These changes preserve truth and do not increase width. Unlike the base restriction, a negative literal of an active upper row cannot be satisfied by simply erasing the whole row.
+
+\subsection{Persistent memory and a restricted process}
+At a fixed lower valuation and marker assignment keep a set of known true upper pairs. The implementation retains two tagged lists: positive observations and previously successful negative probes (blockers). Their union is the remembered true-pair information. A term is eligible if its lower literals and all its positive upper literals are true, and no remembered pair appears in its negative list. Select the first eligible term. If none exists, reject. Add its positive pairs to memory; scan its negative literals in order. If no actual blocker occurs, accept; otherwise add the first actual blocker and restart. All stored pairs are true; hence a satisfied term is always eligible, and an eligible term without a blocker is satisfied. This establishes the truth semantics whenever the process terminates. A run with fewer than $s$ blocking rounds terminates within $s$ total rounds. The finite compiler is only asserted to compute the formula on such a cube; the fallback at exhausted blocking fuel is not in general the formula value.
+
+\begin{lemma}[Role disjointness and capture]\label{lem:capture}
+For a trace of $s$ blocking rounds in a width-$w$ formula, let $B_-$ be the newly discovered blocker rows and $P_+$ the rows first revealed positively. Then
+\[
+ |B_-|=s,\qquad |P_+|\le ws,\qquad B_-\cap P_+=\varnothing.
+\]
+Hide each row independently with probability $\theta=1/(w+1)$, exposing the other marker addresses. A restricted process that admits positive literals only on exposed or already remembered rows and aborts on an actual exposed blocker reproduces the trace with probability at least $\kappa^s$, where
+\[
+ \kappa=\theta(1-\theta)^w=\frac{w^w}{(w+1)^{w+1}}.
+\]
+\end{lemma}
+\begin{proof}
+A previous blocker or positive observation at a row would place its true marker in memory, ruling out a later term blocked by that marker. A current positive occurrence cannot itself be an actual negative blocker, by normalization and row uniqueness. A later positive occurrence of an earlier blocker is already known and does not enter $P_+$. This proves disjointness and the cardinality bounds. On the event that every row of $B_-$ is hidden and every row of $P_+$ is exposed, induction on rounds gives the same memory and the same selected term: restricted eligibility is a subcondition of full eligibility, and the full selected term remains eligible. The first actual blocker is hidden, so the restricted process continues. Independence gives probability $\theta^s(1-\theta)^{|P_+|}\ge\kappa^s$. Importantly, the trace is selected before the auxiliary hide mask is sampled.
+\end{proof}
+
+For a fixed base assignment, the restricted process cannot access any unremembered hidden marker in its positive search. In its negative scan it tests the lower activation first and then equality with a candidate address. On each successful round it discovers a fresh hidden row. Given a previous adaptive transcript, the remaining undisclosed address in such a row is uniform among the possibilities not excluded by failed equality tests; tests at other rows do not change that conditional law. After at most $sw$ prior or current address checks, the chance of finding a fresh hidden blocker in a round is at most $w/(L-sw)\le2w/L$, provided $2sw\le L$. An external actual blocker aborts. This conditional argument concerns the disclosed transcript, not a posterior conditioned on the final success event.
+
+\subsection{Reachability under zero-only thinning}
+\begin{lemma}[Adaptive reachable-branch bound]\label{lem:reachable}
+Fix the lower state and an exposed marker snapshot. Suppose a restricted process for a width-$w$ formula, with all hidden addresses fixed, admits a deterministic base-query tree of depth at most $sJ$ for the event of $s$ blocking rounds, with $J\ge1$. Suppose the process obeys the disclosure discipline above and the hidden addresses are an independent uniform product. Independently keep each base coordinate free with probability $\rho=1/(4J)$ and otherwise fix it to zero. If $2sw\le L$, then
+\[
+ \Pr[\text{some assignment in the thinned cube completes $s$ blocking rounds}]
+ \le (4w/L)^s.
+\]
+\end{lemma}
+\begin{proof}
+For a fixed hidden assignment, each consistent accepting leaf of the tree fixes $d\le sJ$ distinct base coordinates, including $u$ ones. It is reachable after thinning with probability $\rho^u$. In the auxiliary independent base distribution in which a coordinate is one with probability $\rho/(1+\rho)$ and zero with probability $1/(1+\rho)$, its cylinder has probability $\rho^u/(1+\rho)^d$. Distinct accepting leaf cylinders are disjoint after inconsistent leaves are discarded; repeated reads do not introduce independent coordinates. Thus a union bound on reachable accepting leaves, followed by averaging over hidden addresses, yields at most
+\[
+ (1+\rho)^{sJ}\Pr_{\widetilde b,g_{\rm hid}}[s\text{ blocking rounds}].
+\]
+For each fixed $\widetilde b$, the preceding conditional disclosure bound gives probability at most $(2w/L)^s$. Since $(1+1/(4J))^J\le e^{1/4}<2$, the result follows. The finite kernel proves the same estimate by clearing integer denominators rather than invoking real exponentiation.
+\end{proof}
+
+\section{Uniform recursive switching on a single finite law}\label{sec:recursion}
+\subsection{Predeclaring the lower family}
+Let $B$ bound the entire finite bit vocabulary, including the inactive dummy used by the dense representation. Normalize a width-$w$ DNF as above and retain first occurrences of distinct terms. Padding ordered signed-literal lists to width $w$ bounds its number of terms by
+\begin{equation}\label{eq:termcount}
+ M=(2B+1)^w.
+\end{equation}
+At each round, determine the first eligible term by binary search on its prefix predicate. For fixed exposed data (or a full marker snapshot) and fixed tagged memory, let $P_{j}$ mean that some term among the first $j$ terms is eligible. Eligibility tests address equalities against the exposed or remembered data, tests the lower literals, and for each allowed positive upper literal tests the corresponding $K_r$. Discard terms made impossible by the constant tests and expand the positive kernels into signed DNF. The resulting lower formula has width at most $wT$. No negative upper kernel is complemented and expanded: negative checks are performed separately in the scan.
+
+To cover all memory states before the lower outcome is chosen, encode memory as a word of length $(w+1)s$ over two tags per upper address and a padding symbol. One tag denotes a positive observation, the other a successful negative probe. Unrealizable tagged states may be included; they do not affect the bound or correctness on actual executions. The two tags are not silently identified. For each formula predeclare one lower kernel request per relevant upper address, and every prefix request for every such padded word, including the empty prefix. Concatenating these families for $H$ formulas, without assuming any deduplication of repeated kernel requests, gives the conservative bound
+\begin{equation}\label{eq:family}
+ H'=H\bigl[B+(2B+1)^{(w+1)s}(M+1)\bigr].
+\end{equation}
+This is the budget of \ttn{g4LowerBudget} in the verified source. It covers both restricted and full search, separately for the appropriate fixed snapshot. In the restricted case the family depends on the split and exterior addresses, not on the undisclosed addresses or on the new thinning.
+
+If $2^k\ge M$ and each lower request has a decision tree of depth at most $d'$, the prefix search costs at most $(k+1)d'$ base queries, including the initial test of the last prefix. The ordered negative scan costs at most $wd'$ additional base queries: only the activation of a relevant matching or potentially hidden pair needs evaluation. Put
+\begin{equation}\label{eq:querybudget}
+ J=(k+1+w)d',\qquad Q=4J,\qquad d=sJ.
+\end{equation}
+Substitution of the preselected lower trees into these finite control procedures produces a tree for the restricted blocking event of depth at most $sJ$ for each fixed hidden assignment. The full procedure computes the actual truth, with the same depth bound, on every assignment where $s$ blocking rounds do not occur. The trees for a lower family can be selected by finite enumeration of bounded-depth Boolean trees on its actual residual cube, checked on all inputs. Their selection depends only on the lower state and the predeclared family; it does not require a choice based on hidden completions.
+
+\subsection{One-layer probability calculation}
+A tower outcome consists of an original-coordinate survivor mask $S\in\bits^N$ and a valuation $v(b,i)$ on the short cube of length $|S|_1$. At a new layer sample all new marker addresses and independently sample a length-$N$ mask $m$ with row weights $(Q-1,1)$, hence keep probability $1/Q$. Let $m|_S$ be the mask projected to the previously surviving positions, in their existing order. The new mask is $S\wedge m$; the new lower valuation inserts zeros at the removed positions of the old cube and then uses \eqref{eq:active} for new bits. This is an actual pushforward of the lower law, not a law conditioned on successful switching. The unused original mask coordinates each contribute a factor $Q$, so for each lower state the projected mask has the desired product law. Likewise, at a fixed independent hide split the number of marker completions of each exposed snapshot is the same product of hidden domain sizes. Conditioning on that snapshot leaves the hidden coordinates independent and uniform. In the finite integer proof, resampling independent dummy exposed coordinates and ignoring them gives the same weighted law; this is the content of \ttn{g4b_conditional_marker_mass} and \ttn{g4b_project_mass}.
+
+\begin{lemma}[One-layer recursive bound]\label{lem:one-layer}
+Assume that for each fixed lower family of size at most $H'$ and width at most $wT$, the lower law gives correct depth-$d'$ trees for that family with failure probability at most $\delta'$. Here $H'$ satisfies \eqref{eq:family}, $d'\ge1$, $w,T,s,L\ge1$, $2^k\ge M$, and $2sw\le L$. The new law described above satisfies, for every fixed upper family of at most $H$ formulas of width $w$,
+\begin{equation}\label{eq:one-layer}
+ \Pr[\text{some member has no depth-$sJ$ tree}]
+ \le \frac{\delta'+H(4w/L)^s}{\kappa^s}+\delta'.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Call Event A the existence of a pair consisting of a requested formula and a base assignment in the thinned cube that has a full trace of $s$ blocking rounds. The pair list is a finite function of the actual outcome (lower state, markers, thinning). If nonempty, select its first witnessing pair before independently sampling the hide mask. Lemma~\ref{lem:capture} then gives a restricted success with probability at least $\kappa^s$. This lower bound is on the probability of the existential success event, not a sum of trace probabilities over all witnessing pairs.
+
+For the upper bound on restricted success, fix the hide split and exterior snapshot. The entire restricted family has size and width as above. Its lower failure costs at most $\delta'$, once for the whole family. On a good lower state, apply Lemma~\ref{lem:reachable} to each formula and union bound by $H(4w/L)^s$. Conditional marker resampling and mask projection identify this with the restricted event under the original law. Average over the fixed split and exterior data. Combining with capture yields the bound $(\delta'+H(4w/L)^s)/\kappa^s$ on Event A.
+
+For Event B, fix the full marker snapshot and use the full predeclared lower family. Its failure probability is at most $\delta'$ by the same lower hypothesis. The new thinning cannot increase tree depth. Outside A and B the full compiler terminates correctly within $s$ rounds on every surviving assignment and costs at most $sJ$ queries. Therefore a union bound gives \eqref{eq:one-layer}; no independence of A and B is needed.
+\end{proof}
+
+The exact inequality in the kernel is division-free. With $\delta'=n'/e'$ and desired upper error $\delta=n/e$, set $U=(w+1)^{(w+1)s}$, $V=w^{ws}$, and $Z_L=L^s$. It suffices that
+\begin{equation}\label{eq:exact-layer}
+ e\{U[e'H(4w)^s+n'Z_L]+Z_L Vn'\}\le n e'Z_L V.
+\end{equation}
+This is precisely the comparison of \ttn{g4cC} and \ttn{g4cD}, with positive denominators. It is imposed on the actual domains and lower family, not on a different sampling law.
+
+\begin{theorem}[Uniform recursive switching]\label{thm:recursive}
+Consider a finite acyclic tower with signed DNF kernels of width at most $T$, duplicate-free upper address domains of size at least $L$, and base law of Lemma~\ref{lem:base}. Choose at each layer $j$ parameters $H_j,w_j,d_j,\delta_j$, and positive $s_j$, nonnegative $k_j$, so that
+\begin{align*}
+ M_j&=(2B_j+1)^{w_j},\qquad 2^{k_j}\ge M_j,\\
+ H_{j-1}&\ge H_j[B_j+(2B_j+1)^{(w_j+1)s_j}(M_j+1)],\\
+ w_{j-1}&=w_jT,\qquad J_j=(k_j+1+w_j)d_{j-1},\\
+ Q_j&=4J_j,\qquad d_j=s_jJ_j,\qquad 2s_jw_j\le L.
+\end{align*}
+where $B_j$ bounds the actual finite vocabulary at layer $j$ including the dummy. Require the base family bound in Lemma~\ref{lem:base} to be at most $\delta_0$, and at each layer require \eqref{eq:exact-layer} for the lower and upper budgets. Then the resulting independent-history law is fixed before the requested family. For every fixed family of at most $H_h$ signed DNFs of width at most $w_h$, the failure probability for correct depth-$d_h$ trees on a common residual cube is at most $\delta_h$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:base} and its family bound at height zero. Induct on layers with Lemma~\ref{lem:one-layer}, using the actual lower family and independently sampled new masks. The dense vocabulary enumerates the real row/address pairs once and appends new pairs after the old ones. All lower references are to old IDs; the inactive dummy handles out-of-range bits as constant false. Normalization, width preservation, and semantic substitution into this vocabulary are proved in \ttn{g4d_translate_eval} and related declarations. The weighted pushforward defines the law at every height, including unsuccessful outcomes. A depth-bound certificate is the finite decidable predicate of existence of a tree correct at all inputs. Hence the next lower bound is applied to the very same law, not to a success-conditioned subdistribution. The induction gives the claimed family-uniform property, which is \ttn{g4d_dense_tower_switching} in the kernel.
+\end{proof}
+
+\subsection{The residual cube and joint selection}
+All original rows survive independently with probability
+\begin{equation}\label{eq:survival}
+ \pi=\frac aq\prod_{j=1}^h\frac1{Q_j},\qquad R=|S|_1,\qquad \mu=N\pi.
+\end{equation}
+This follows from the actual independent history: the mask is the coordinatewise conjunction of the initial free-row indicators and all the independent length-$N$ thinnings. The marker choices do not enter this mask. The exact finite marginal in \ttn{g4e_tower_marginal} identifies the original law's mask weights with the integer product law, including multiplicities. No claim that the survivor indicators remain independent after conditioning on switching success is used.
+
+\begin{lemma}[Joint witness]\label{lem:joint}
+If $\delta_h\le1/4$, $\mu>16$ and $\mu>2D$ for some nonnegative integer $D$, then for every fixed permitted family there is a single positive-support history giving all its depth-$d_h$ certificates on one cube with $R>D$.
+\end{lemma}
+\begin{proof}
+The same-law binomial marginal gives $\operatorname{Var}(R)=N\pi(1-\pi)\le\mu$. Chebyshev bounds $\Pr[R<\mu/2]\le4/\mu<1/4$. By Theorem~\ref{thm:recursive}, switching failure has probability at most $1/4$. Their union has probability at most $1/2$. A successful outcome of positive weight therefore exists, and $R\ge\mu/2>D$. The integer proof uses the first and second weighted moments, with $16\,\mathrm{Total}<N\,\mathrm{Keep}$ and $2\,\mathrm{Total}\,D<N\,\mathrm{Keep}$ as the exact strict comparisons. This is \ttn{g4e_dense_joint_witness}.
+\end{proof}
+
+\section{From the finite tower to a separating window}\label{sec:window}
+\subsection{The physical oracle dictionary}
+Fix a compatible old cut $b$ and choose $m\ge2$ with $2m+1>2b$. Start with any total compatible extension of the old window, as in Lemma~\ref{lem:complete}; use it as the fixed background. Reserve the new odd half-slice at length $n=2m+1$ for the base experiment. All other odd bits are kept fixed. The output rows of lengths $2r<2n$ can retain their background values: they are even and their kernels read only lengths strictly below $r<n$. Inserting the odd base therefore cannot affect those constraints.
+
+Choose an integer height $h\ge0$ and full doubling cuts
+\[
+ c_j=n2^j\quad(0\le j\le h).
+\]
+At layer $j\ge1$ enumerate every binary row word $x$ of length $r\in[c_{j-1},c_j)$. Its actual suffix domain has all $2^r$ words of length $r$. The finite formal catalog uses integer addresses $a<2^r$ and their $r$-bit little-endian encodings; this is a bijective naming of physical suffixes. Every query of a decoded row is shorter than $r<c_j=2c_{j-1}$. Thus it cannot refer to any current or later layer, whose output lengths start at $2c_{j-1}$. It either belongs to the earlier variable catalog or is a genuinely fixed background bit. The code parser assigns an empty DNF to malformed row words. For valid rows, unfold all clocked computation traces: each accepting trace gives a conjunction of its signed oracle-answer literals, and the disjunction gives its acceptance predicate. Replacing fixed answers by constants and translating variable answers into dense IDs yields a lower DNF of width at most the encoded clock, hence at most $T$ whenever $c_h\le T$. The list of traces can be enormous; no polynomial bound on the number of terms is needed. This construction is the actual parsed kernel in the verified source, not an assumption about externally supplied formulas.
+
+After each layer the earlier string answers agree with the embedded lower assignment on the entire previous window $|q|<2c_{j-1}$, including fixed fallback bits. The new singleton law \eqref{eq:active} therefore refers to its kernel's value in the \emph{new physical oracle}, because the kernel reads only this window. Induction proves the $\GI$ law for all rows of length $<c_h$ for every assignment to the surviving cube. The actual finite dictionary is collision-free and covers every variable base address and every full suffix of each included coded row. Its real size at cut $c$ is
+\begin{equation}\label{eq:catalog-size}
+ 4^m+\sum_{r=n}^{c-1}4^r.
+\end{equation}
+Including the inactive dummy, this is at most $4^c$: the base case $4^m+1\le4^n$ holds, and adding a row-length block of size $4^r$ leaves the sum bounded by $4^{r+1}$. In particular all vocabulary bounds can use $B_j\le 2^{\beta}$, $\beta=2c_h$. Each actual upper address domain has size at least $2^n\ge2^m$, so $L=2^m$ is a valid common lower bound, not a replacement for a larger domain. These assertions are the physical-catalog, scope, and compatibility contracts \ttn{g6c_catalog_spec}, \ttn{g6c_step_agree}, \ttn{g6c_tower_gi}, and \ttn{g6d_size_bound}.
+
+\subsection{An alternating functional for modular acceptance}
+At any selected history, fixed base rows have their singletons intact. Every free row that is subsequently removed is fixed at its nonempty choice. The composite of zero-inserting embeddings is the single embedding into the original mask. Thus on the residual cube, with $R$ surviving rows, the actual target predicate on $1^m$ is
+\begin{equation}\label{eq:physical-or}
+ \ind{1^m\in\mathcal L_{A_b}}=\OR_R(b),\qquad b\in\bits^R.
+\end{equation}
+Here and below $A_b$ denotes the oracle obtained at cube assignment $b$; the notation is distinct from the old integer cut. Equality \eqref{eq:physical-or} is the physical empty-row theorem \ttn{g6_dense_empty_or}, derived from the same history used to obtain shallow trees.
+
+\begin{lemma}[Alternating obstruction]\label{lem:alternating}
+For $R\ge1$, define
+\[
+ \Lambda_R(f)=\sum_{b\in\bits^R}(-1)^{|b|}f(b).
+\]
+The alternating sum of any integer-valued function that ignores some coordinate is zero. Consequently it vanishes on every sum of indicators of decision trees of depth less than $R$, and on every integer polynomial of degree less than $R$. In contrast, $\Lambda_R(\OR_R)=-1$. For every integer $p\ge2$, none of these annihilated functions can agree pointwise with $\OR_R$ modulo $p$.
+\end{lemma}
+\begin{proof}
+Pair the two values of an ignored coordinate. Their signs are opposite. A depth-$d$ decision tree has disjoint accepting cylinders, each specifying at most $d$ distinct coordinates. Discard inconsistent leaves; a consistent leaf with $d<R$ omits a coordinate. Summation proves the tree assertion, and the polynomial assertion follows monomial by monomial. The sum of signs over the full cube is zero, and $\OR_R$ removes exactly the all-zero contribution $1$. Congruence is preserved by integer sums and differences. Agreement modulo $p$ would imply $0\equiv-1\pmod p$, a contradiction.
+\end{proof}
+
+Consider a fixed operational machine with external clock $W\ge n$ and a prime $p$. Choose the height and width bound so that
+\[
+ W<2c_h,\qquad c_h\le T.
+\]
+Its possible queried words are covered by the constructed finite window. Request as the top family the positive one-literal DNFs of \emph{all} real variable IDs. This family is specified before drawing the outcome; fixed bits have constant trees. Given the joint witness of Lemma~\ref{lem:joint}, every accessible oracle bit has a correct decision tree of depth at most $d_h$ on the same residual cube.
+
+Unfold the clocked machine into its finite computation tree. For each accepting path write the conjunction of its signed oracle answers; repeated identical paths remain separate terms in the sum. Let $C(b)$ count accepting computations. Then $C(b)$ is the sum of the conjunction indicators; each such indicator has a decision tree of depth at most $Wd_h$ by composition of the relevant bit trees. A repeated or inconsistent query is interpreted according to its actual answer; a contradictory conjunction contributes zero. Products of indicators are implemented by grafting one tree onto the accepting leaves of another. Therefore $C(b)^{p-1}$ is a sum of indicators of trees of depth at most
+\begin{equation}\label{eq:degree}
+ D=(p-1)Wd_h.
+\end{equation}
+Equivalently these sums give integer polynomials of degree at most the indicated bounds. This proof of the bound does not rely on a stipulated degree hypothesis or on deduplicating nondeterministic computations.
+
+For a prime $p$, Fermat's little theorem implies
+\begin{equation}\label{eq:fermat}
+ C(b)^{p-1}\equiv\ind{C(b)\not\equiv0\pmod p}\pmod p.
+\end{equation}
+For completeness, multiplication by a nonzero residue permutes the $p-1$ nonzero residues, so comparison of their products and cancellation proves the identity; zero has zero power since $p-1\ge1$. The verified development derives the integer-residue identity for all primes using B\'ezout's identity, inverse and permutation lemmas. The finite check on $0,\ldots,p-1$ is sound for every integer by congruence of powers. Conversely a proper divisor $d$ of a composite $p$ has nonzero residue but $d^{p-1}$ cannot be congruent to $1$ modulo $p$. Thus the check admits exactly the primes (\ttn{g9_prime_check_iff}).
+
+Take $D$ as in \eqref{eq:degree}. If the two strict inequalities $\mu>16$ and $\mu>2D$ hold, the joint witness gives $R>D$. By Lemma~\ref{lem:alternating} and \eqref{eq:fermat}, there is an actual assignment $b^*$ on this cube where the modular nonzero-count verdict differs from \eqref{eq:physical-or}. The finite search for a disagreeing assignment uses neither a supplied error bit nor a probability-conditioned oracle. The old window is preserved. The new oracle through $|q|<2c_h$ is compatible; complete it via Lemma~\ref{lem:complete}. Both the counted machine and the target use only words of length $\le W<2c_h$, so completion preserves their disagreement. The same-law finite proof and the continuation are \ttn{g6_dense_finite_mod_error}, \ttn{g6c_completed_dense_error}, and \ttn{g6d_prefix_error}.
+
+\section{Uniform numerical feasibility}\label{sec:numerical}
+We give an exact sufficient parameter construction and then prove that it can always be instantiated. This is necessary: a conditional switching theorem alone does not establish that its hypothesis set is nonempty at the required clocks.
+
+\subsection{A dyadic integer profile}
+For the above doubling cuts use $T=2^t\ge c_h$, $\beta=2c_h$, and $N=L=2^m$. Take
+\[
+ H_j=2^{b_j},\qquad w_j=2^{u_j},\qquad \delta_j=2^{-e_j}.
+\]
+(The family exponent $b_j$ is not an oracle cut.) Starting from $(b_h,u_h,e_h)=(\beta,1,2)$, choose backwards for $j=h,\ldots,1$:
+\begin{align}
+ s_j &=b_j+e_j+2,\nonumber\\
+ k_j &=(\beta+2)w_j,\nonumber\\
+ b_{j-1}&=b_j+(\beta+2)((w_j+1)s_j+w_j)+2,\label{eq:back}\\
+ u_{j-1}&=u_j+t,\nonumber\\
+ e_{j-1}&=e_j+2+(3+u_j)s_j.\nonumber
+\end{align}
+Choose forward from the base
+\begin{align}
+ a&=1,& q&=32w_0^2,&d_0&=b_0+e_0+6,\nonumber\\
+ f_j&=k_j+1+w_j,&Q_j&=4f_jd_{j-1},&d_j&=s_jf_jd_{j-1}.\label{eq:forward}
+\end{align}
+The top family budget includes every variable bit, and the top width $2$ deliberately overestimates the width of the one-literal family. From $B_j\le2^\beta$ we have $2B_j+1\le2^{\beta+2}$, so $M_j\le2^{k_j}$. With $v_j=(\beta+2)(w_j+1)s_j$,
+\[
+ B_j+(2B_j+1)^{(w_j+1)s_j}(M_j+1)\le 2^{v_j+k_j+2}.
+\]
+This establishes the exact family budget, including the repeated kernel term. The lower width and upper depth identities follow from \eqref{eq:back}--\eqref{eq:forward}.
+
+All widths are even positive powers of two. We use $\kappa\ge1/(8w)$. An elementary integer Bernoulli estimate is useful here: for $B,q>0$ and $kq\le B+q$,
+\[
+ (B+q)^k(B+q-kq)\le B^k(B+q).
+\]
+Induct on $k$, using $(B+q)x\le B(x+q)$ when $x=B+q-(k+1)q\in[0,B]$. If $2kq\le B+q$, positivity gives $(B+q)^k\le2B^k$. Apply this to $B=w,q=1,k=w/2$ and square, obtaining $(w+1)^w\le4w^w$ and $(w+1)^{w+1}\le8w\,w^w$.
+
+The profile gives $\delta_{j-1}=\delta_j/(4(8w_j)^{s_j})$. If $L\ge64w_j^2$ and $L\ge2s_jw_j$, the three terms of \eqref{eq:one-layer} are each bounded by $\delta_j/4$: the captured lower failure uses $\kappa\ge1/(8w_j)$; the restricted search term is at most $H_j(32w_j^2/L)^{s_j}\le H_j2^{-s_j}=\delta_j/4$; and the full lower failure is $\delta_{j-1}\le\delta_j/4$. Thus \eqref{eq:exact-layer} holds by multiplication of positive denominators. The verified lemmas \ttn{g6d_layer_budget}, \ttn{g6d_family_bound}, and \ttn{g6d_input_certificate} prove these exact integer inequalities.
+
+For the base, $N=L\ge4$, $q=32w_0^2$, $P_0=(q-1)N$, $Q_0=P_0-q$, and $qN\le2Q_0$; the latter follows from $q,N\ge4$ and $2N+2q\le qN$. In particular $Q_0>0$ and $q\le P_0$. Write $N=4k$; then $2kq=qN/2\le P_0$. The preceding half-power inequality gives $P_0^N\le16Q_0^N$. Also $8w_0/q\le1/2$. By \eqref{eq:base-tail}, the base failure for the family is at most $16H_0\,2^{-d_0}\le\delta_0$. The kernel derives this bound with integer arithmetic (\ttn{g6d_base_certificate}).
+
+It remains to verify the stage margins and the two strict final inequalities simultaneously. Choose upper exponents $r_j,a_j,v_j$ satisfying $s_j\le2^{r_j}$, $f_j\le2^{a_j}$, $d_0\le2^{v_0}$ and $v_j\ge v_{j-1}+r_j+a_j$; the latter ensures $d_j\le2^{v_j}$. Set
+\begin{align}
+ E_h&=5+2u_0+\sum_{j=1}^h(2+a_j+v_{j-1}),\nonumber\\
+ G_h&=p_{\exp}+W_{\exp}+v_h,
+ \quad p-1\le2^{p_{\exp}},\quad W\le2^{W_{\exp}}.\label{eq:exponents}
+\end{align}
+The survival formula gives $\mu\ge2^{m-E_h}$, and $D\le2^{G_h}$. The following purely integer sufficient conditions are exactly the relevant exponent margins of the verified numerical certificate:
+\begin{equation}\label{eq:strictmargins}
+ \begin{gathered}
+ 1+r_j+u_j\le m,\quad 6+2u_j\le m\quad(1\le j\le h),\\
+ E_h+5\le m,\qquad E_h+G_h+2\le m.
+ \end{gathered}
+\end{equation}
+The last two imply $\mu\ge32>16$ and $\mu\ge4\cdot 2^{G_h}>2D$. Using an additional exponent avoids equality at a required strict boundary. Together with the window, base size, width and profile identities these conditions supply \ttn{G6DCertificate}; no probability or structural hypothesis about a favorable cube remains.
+
+\subsection{An explicit universal schedule}\label{subsec:schedule}
+\begin{proposition}[Numerical readiness]\label{prop:ready}
+For every quadruple $(i,p,c,e)\in\N^4$ with $p$ prime and every old cut $b\in\N$, set
+\begin{equation}\label{eq:size}
+ Y=c+e+p+b+10,\quad \alpha=2^Y,\quad m=b+\alpha^{64},\quad
+ W=2m+1+c(m+1)^e.
+\end{equation}
+There is a dyadic profile satisfying all the sufficient conditions above at these exact $m,W$. In particular the numerical certificate can be chosen independently of the machine's behavior and of the oracle.
+\end{proposition}
+\begin{proof}
+This is the explicit generous schedule formalized by \ttn{g8_numeric_ready}. Use the height $h=\alpha^4$, kernel exponent $t=\alpha^5$, and auxiliary exponent bounds
+\[
+ U=\alpha^{10},\quad L_*=\alpha^{13},\quad R_*=\alpha^{19},\quad V_*=\alpha^{26}.
+\]
+These four symbols denote auxiliary exponent bounds, not fixed base-row states, actual domain sizes, surviving dimensions, or oracle valuations. We have $Y\ge10$, $\alpha\ge128$, and $Y+1\le\alpha$. For $x=64Y+2$, $2m+1\le2^x$, $m+1\le2^{64Y+1}$, and $x\le\alpha^2$. Since $c,e\le Y\le\alpha$,
+\[
+ W\le2^{Y+xe+x+1}\le2^{\alpha^4}=2^h.
+\]
+Here four summands each at most $\alpha^3$ sum to at most $\alpha^4$. Also $x+h\le t$; hence $W<2c_h$ and $c_h\le2^t$. We may use $p_{\exp}=Y$ and $W_{\exp}=h$. The top exponent satisfies $\beta+4\le2^{t+3}$.
+
+For the backward recurrence write $S=b_j+e_j+2$, $u=u_j$, $w=2^u$. At backward distance $k\le h$, $u=1+kt\le U$. Put $K=2^{t+U+4}$. The quantities $(\beta+2)(w+1)$, $(\beta+2)w$, $3+u$ and $w$ are all at most $K$. Equation~\eqref{eq:back} gives
+\[
+ S'=S+(\beta+2)(w+1)S+(\beta+2)w+(3+u)S+4\le 8KS.
+\]
+The factor $f=(\beta+2)w+1+w$ is at most $3K$. Because $t+U+7\le L_*$, we get $S'\le2^{L_*}S$ and $f\le2^{L_*}$. At the top $S=\beta+4\le2^{L_*}$. Inducting backwards and using $L_*(h+1)\le R_*$ yields $s_j,f_j\le2^{R_*}$. Take $r_j=a_j=R_*$ for all stages. Both stage inequalities in \eqref{eq:strictmargins} follow from $u_j\le U$, $m\ge\alpha^{64}$.
+
+Since $d_0=S_{\mathrm{base}}+4\le2^{2R_*}$, the forward recurrence allows $v_j=2(j+1)R_*$. For every $j\le h$, $v_j\le V_*$. Consequently
+\begin{align*}
+ E_h&\le5+2U+h(2+R_*+V_*)\le\alpha^{32},\\
+ G_h+2&\le Y+h+V_*+2\le\alpha^{27}.
+\end{align*}
+The bounds follow from monotonicity and the rule that at most four quantities bounded by $\alpha^k$ sum to at most $\alpha^{k+1}$. Thus $E_h+5\le\alpha^{33}\le m$ and $E_h+G_h+2\le\alpha^{33}\le m$. All margins hold together. In fact the construction of the numerical profile does not require primality; primality enters only when turning the power residue into a modular verdict. The full certificate, including the actual depths rather than approximated log depths, is \ttn{g8_certificate}.
+\end{proof}
+
+\subsection{Sharper analytic growth with minimal height}\label{subsec:sharp}
+The very large height in Proposition~\ref{prop:ready} is chosen for simplicity of the universal integer proof, not to optimize switching parameters. For a fixed polynomial clock $W(m)\ge2m+1$, one can instead choose the least $h$ with $W<2c_h$, so $h=O(\log m)$ and $c_h\le W$. Take $t=\lceil\log_2 c_h\rceil$. The same exact profile gives the sharper, analytic estimates
+\begin{equation}\label{eq:sharp}
+ d_h\le2^{O(\log^4 m)},\qquad \mu\ge2^{m-O(\log^5 m)}.
+\end{equation}
+Indeed, write $X=C\lceil\log_2(m+1)\rceil+3$ for a sufficiently large constant $C$ depending on the fixed polynomial and modulus. Then $h,t=O(X)$, $\log_2(\beta+3)=O(X)$, and $u_j=O(X^2)$. The multiplier for $S$ in the backward recurrence is at most $8(\beta+2)(w_j+1)$, since $3+u_j=O(w_j)$; its logarithm is $O(X^2)$. Starting with $S_h=\beta+4$, this gives $\log_2 s_j=O(X^3)$, and $\log_2 f_j=O(X^2)$. Thus the forward depth has $\log_2 d_j=O(X^4)$, and the survival exponent has $E_h=O(X^5)$. The stage margins and both strict final margins hold eventually, since $m$ exceeds every constant multiple of $\log^5 m$. This proves \eqref{eq:sharp} for a separate minimal-height schedule; with a successful joint witness $R\ge\mu/2$ and the degree budget is $2^{O(\log^4 m)}$. These sharper asymptotic estimates are analytic and are not inferred from the deliberately oversized height of the checked G8 schedule.
+
+\section{Constructive simultaneous diagonalization}\label{sec:diagonal}
+We first establish the concrete operational statement, and then transfer it to conventional machines. A task is a quadruple $(i,p,c,e)$ of an index, modulus and clock parameters. For each task use the enlarged external clock $W$ in \eqref{eq:size}. A finite search can extend a given compatible prefix to introduce an error for this task if its modulus is prime: Proposition~\ref{prop:ready} supplies the numerical certificate, the finite switching and alternating argument give an error, and compatible completion preserves it. The enlargement of the external clock here is part of the diagonalization definition, not a claim that arbitrary externally truncated operational computations remain unchanged. For native table machines with their own stored clock, all sufficiently large external clocks do preserve their exact count.
+
+\begin{theorem}[Concrete prefix separation]\label{thm:concrete}
+For each compatible finite prefix in the universe of Section~\ref{sec:model}, there exists one total oracle in $\Xspace$ extending it with the following properties:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item its indexed polynomial-clock positive-count and unambiguous-count language classes are equal;
+\item for every finite native table $Q$, natural clock coefficients $c,e$, prime $p$, and bound $b_0$, some $m\ge b_0$ satisfies
+\[
+ \ind{C_Q^A(1^m;c(m+1)^e)\not\equiv0\pmod p}
+ \ne \ind{1^m\in\LA}.
+\]
+Here $C_Q^A(u;t)$ counts native accepting paths within $t$ ticks.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let a state consist of a cut $b$ and a compatible finite table of all oracle answers for lengths $<2b$ (extend its values outside the window arbitrarily when necessary for notation). List the tasks by successive finite blocks of quadruples whose entries are at most the block index, replacing a nonprime modulus by $2$. Every prime task occurs at arbitrarily late positions. At a stage with current cut $b$ and task $(i,p,c,e)$, choose $m,W$ by \eqref{eq:size} and set the next cut $b'=b+W+1$. Enumerate all Boolean tables on words of length $<2b'$, in a fixed finite order. Test agreement with the old prefix, compatibility through $b'$, and disagreement for the current task on $1^m$. All tests are decidable on this finite window by the clock discipline and $W<2b'$. A total witness exists by the previous section, so the first successful table exists. Use this table as the next state. This search is a mathematical finite enumeration, not an efficient method of constructing the table.
+
+Let $(b_k,A_k)$ be the resulting sequence, starting with the chosen compatible prefix. Every step increases the cut and preserves all old frozen bits, so $b_k\ge b_0'+k$ for initial cut $b_0'$. Define a total oracle by
+\[
+ A_\infty(q)=A_{|q|+1}(q).
+\]
+Each word is then frozen, and the result agrees with every preceding prefix on its window. Every row constraint is eventually covered, including all its shorter kernel queries, so $A_\infty\in\Xspace$. Each error also persists because both the task computation and target read only the newly frozen window. Since the chosen $m$ is at least the old cut and every prime task recurs arbitrarily late, the errors of each task occur at arbitrarily large $m$. This construction avoids countable choice: each stage is a canonical finite search. Its existence and correctness, with numerical readiness and prime admission discharged, are certified by \ttn{g7_limit_all_errors}, \ttn{g8_simultaneous_prefix}, and \ttn{g9_prime_prefix}.
+
+For a native table $Q$ and native clock $c(n+1)^e$, choose its index $i$ and the task with coefficient $B_Qc$, exponent $e$, and prime $p$. The compiled configuration stores the original clock. Since the task's external clock is at least $B_Qc(m+1)^e$, exact count preservation transfers every one of its arbitrarily late errors to the native machine. This proves (ii).
+
+For (i), let an indexed machine with external polynomial clock $c(n+1)^e$ define a positive-count language. Its verification description with the same index and clock exists in the same numbering. On input $u$, it constructs $x=\enc(i,u,c(|u|+1)^e)$, and by \eqref{eq:gi} its number of accepting paths is exactly $K_*^A(x)$, hence the indicator of the original language. Its operational rank $2|x|+2$ is bounded by a polynomial in $|u|$ for the fixed $i,c,e$, and the exact count persists above that rank. The converse inclusion forgets uniqueness. Thus the indexed classes coincide. The precise kernel statements are \ttn{g9b_concrete_prefix}, \ttn{g9b_np_up}, and the unconditional existence theorem \ttn{g9b_language_separation}.
+\end{proof}
+
+\section{Transfer to conventional oracle machines}\label{sec:transfer}
+The operational theorem is not yet a theorem about standard complexity classes simply by renaming them. We give the needed analytic realizations explicitly. We use conventional finite-control machines with a fixed finite alphabet and fixed finite number of work tapes, a separate initially empty query tape whose writing costs ordinary time, and the usual exact accepting-path semantics. A clock is charged on all paths; a halt at its endpoint is recognized and a nonhalt at that endpoint rejects. For a fixed oracle any language in the conventional classes has such a polynomially clocked representative, by enforcing a polynomial bound that holds on that oracle. The bounded semantics is then defined on all oracles.
+
+\begin{lemma}[Two sufficient interfaces]\label{lem:interfaces}
+Let $C_S(A,u)$ denote the accepting count of a fixed conventional polynomially clocked nondeterministic machine $S$. The following interfaces suffice for the transfer of Theorem~\ref{thm:concrete}.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=*]
+\item For every fixed $S$, there exist a native table $Q$ and constants $c,e$ such that for every oracle and input,
+\[
+ C_S(A,u)=C_Q^A(u;c(|u|+1)^e).
+\]
+\item For each fixed $i,c,e$, an ordinary polynomial-time nondeterministic oracle machine realizes the count
+\[
+ \sum_{y\in\bits^r} A(xy),\qquad x=\enc(i,u,c(|u|+1)^e),\quad r=|x|,
+\]
+for every oracle and input.
+\end{enumerate}
+These are counted, not just decision-language, interfaces.
+\end{lemma}
+\begin{proof}
+We prove both realizations and specify their costs.
+
+\emph{(A) Fixed-machine normalization.} Fix the source machine $S$, including its finite transition table, number of tapes, and polynomial clock $t(n)$. A deterministic initialization routine on a single work tape encodes the source tapes as delimited finite segments with unique head marks, the input contents, the source query tape representation, and a unary remaining-fuel counter. Each visited interval of a simulated tape has size $O_S(n+t(n)+1)$; the same bound holds for their total encoded length, with fixed alphabet and number of tapes. Initialization, including generating the polynomial fuel, is ordinary deterministic polynomial work: for a fixed polynomial clock one can use nested counters of polynomial length (or integer arithmetic followed by a unary-writing loop). The simulation maintains these segments, adding blanks deterministically when heads cross a boundary. The source state and tuple of scanned symbols fit in finite control. They select the finite list of available source transitions. At the macro boundary choose exactly one transition occurrence. Then update symbols, move head marks, shift a finite suffix when extending an interval, and decrement the source fuel, all by deterministic scans. If the action is a query, clear the native query word, copy the represented source query word in order, make exactly one actual oracle query, and select the specified source successor. Reset or edit the represented query tape as required by the source convention. There is no nondeterministic guessing in these bookkeeping operations.
+
+At a macro boundary check the halt before testing fuel. If the source is nonhalt with zero fuel, reject; otherwise execute one source action and decrease fuel once. Hence a source accepting path gives exactly one native accepting path, and conversely the sequence of macro choices of any native accepting path is a source accepting path. Coincident successor configurations are not merged. A deterministic scan, shift or copy of the bounded representation costs at most a polynomial in its length; with a fixed number of tapes, one may bound the whole initialization and simulation by $K_S(n+t(n)+1)^4$ after enlarging the machine-dependent constant $K_S$. In particular the simulation terminates in a polynomial number of native actions on all paths. One can implement each finite-control operation directly using the test, write, move, jump, choose, append, clear and ask instructions of Table~\ref{tab:opcodes}. Alternatively, the accompanying executable normalized compiler realizes atomic read-dependent one-tape transitions by blocks of $|\Gamma|+3$ native actions: at most $|\Gamma|$ symbol tests, one choice, at most two operation instructions, and deterministic padding. Both answers of an ask are padded separately; exceptional early rejection is harmless. At synchronized clock boundaries an induction gives exact count equality for this normalized compiler. Extra native time is not generally harmless for a truncated normalized machine, but it is harmless for the internally clocked simulation just described: no late source acceptance can occur beyond its stored timeout. Choose a monomial clock $c(n+1)^e$ dominating the simulation cost. This proves (A), including exact equality for every $A,u$.
+
+\emph{(B) Direct suffix verifier.} The fixed index $i$ and the coefficients $c,e$ are constants of the machine. Deterministically generate the literal word $x=0^i1\,0^{|u|}1\,u\,1^{c(|u|+1)^e}$ and its length $r=i+2|u|+c(|u|+1)^e+2$. Writing the unary clock, copying the input, and maintaining length counters are polynomial-time operations. Guess exactly $r$ bits by binary forks, append them to $x$, ask $A(xy)$ and accept on answer $1$. Every suffix has one and only one computation path. All words and counters have polynomial length, giving an ordinary polynomial clock. The resulting count is the claimed sum for every oracle, not only for compatible ones. The exact operational budget $2r+2$ from Section~\ref{sec:model} is not a claim about the cost of ordinary tape initialization. This proves (B).
+\end{proof}
+
+The proof just given is analytic. In the cumulative Lean source the two interfaces are explicit hypotheses \ttn{g9cForward} and \ttn{g9cWitnessRealization}; their logical composition is verified. The normalized single-tape compiler and finite counted tests accompany the source. We do not assert a general conventional multitape compiler formalized in Lean, a uniformly polynomial variable-index interpreter for the whole concrete universe, or uniform $\NP$-completeness of $K_*$ for its concrete numbering. None is needed for the following transfer.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose the total oracle $A$ of Theorem~\ref{thm:concrete} extending the desired prefix. Let $L\in\NP^A$ have a standard polynomially clocked witness machine $S$. By interface (A), obtain a native table $Q$ and clock $c(n+1)^e$. Choose its concrete description index $i$. The table's binary compiler preserves the native count at the external clock $B_Qc(n+1)^e$. Use interface (B) for the actual row
+\[
+ x=\enc(i,u,B_Qc(|u|+1)^e).
+\]
+In particular it is the scaled operational clock, not the unscaled native clock, that enters the row. By $\GI$, the suffix verifier has exactly one accepting path if $C_S(A,u)>0$ and none otherwise. Thus $L\in\UP^A$; the opposite inclusion is immediate.
+
+For a fixed prime $p$, any standard polynomial-clock modular decider for $\LA$ would, by interface (A), yield a native polynomial-clock table with the same exact counts on every input. This contradicts Theorem~\ref{thm:concrete}(ii). Its arbitrarily late unary disagreements transfer unchanged to the standard machine. The target itself lies in $\SigTwo$, since for $n=|u|$,
+\begin{equation}\label{eq:quantified}
+ u\in\LA\iff\exists x\in\bits^n\ \forall y\in\bits^n,
+ \bigl(u=1^n\ \land\ A(0xy)=0\bigr).
+\end{equation}
+The matrix predicate checks the unary flag, constructs the literal query of length $2n+1$, and negates the oracle answer; this is deterministic polynomial time with one query. The equivalence also handles nonunary inputs and $n=0$. The formal predicate and its copy-and-query table are verified by \ttn{g9c_target_exists_forall} and \ttn{g9c_relation_table}. The two interfaces and the concrete theorem compose as \ttn{g9c_language_transfer} and \ttn{g9c_prefix_transfer}.
+
+For density, fix a conventional clocked machine $S$, prime $p$ and bound $d$. The set of $A\in\Xspace$ on which $S$ makes some modular error on $1^m$ with $m\ge d$ is relatively open: for a particular $m$, all possible queries of the clocked machine and the finite target are in a finite window. A union over $m$ preserves openness. There are countably many machines, clocks, primes and bounds. Their countable intersection is dense by the prefix construction: every nonempty basic cylinder in $\Xspace$ contains a compatible finite window and has an extension defeating all these tasks. Thus the stronger arbitrarily-late separating property is dense $G_\delta$. The set of oracles with $\LA$ outside every fixed-prime modular class is itself a countable intersection of open ``at least one input error'' conditions and contains this dense set. It too is dense $G_\delta$. In fact an algorithm correct on all sufficiently large unary inputs could be repaired on finitely many exceptions and made to reject nonunary inputs, so it would contradict the same separation. There is no probability-one conclusion. This finishes the proof.
+\end{proof}
+
+The density statement refers only to $\Xspace$. Distinct numberings may have distinct bounded acceptance predicates at the same row $x$, imposing incompatible sums in \eqref{eq:gi}. We need no equality of such spaces. The proof uses one explicit sufficient oracle space and transfers machines without changing the resulting oracle.
+
+\section{Consequences for hierarchy and algebraic access}\label{sec:algebra}
+This section gives analytic corollaries of Theorem~\ref{thm:main}; they are not additional Lean-certified field-theoretic or complexity-class theorems. We specify the access model explicitly, rather than identifying it with every version of algebraic relativization~\cite{AaronsonWigderson2009,ChenHuRen2026}.
+
+\subsection{Fixed-prime closure and the second hierarchy level}
+We use the convention that a language lies in $\Modp^A$ if some polynomially clocked nondeterministic oracle machine accepts by a nonzero accepting-path count modulo $p$. For fixed prime $p$, deterministic polynomial-time adaptive access to such a language can be absorbed into $\Modp^A$~\cite{BeigelGill1992}. Here is a direct relativizing proof. If a query's count is $C$, its true-answer indicator modulo $p$ is $C^{p-1}$, and its false-answer indicator is $1-C^{p-1}$. Sums, products, and constant shifts of counting functions modulo $p$ are represented by nondeterministic choices, sequential simulations, and constant extra branches. For example the coefficient $-1$ is represented by $p-1$ copies. Guess the oracle-answer transcript of the deterministic reduction, simulate its queries, and multiply the appropriate indicators for each guessed answer. Use a fixed polynomial-length encoding of the transcript and require unique padding after halt. Only the correct transcript contributes $1$ modulo $p$; every other transcript contributes $0$. Count only transcripts ending in acceptance. Since $p$ is fixed, the number of factors and the time to simulate a path are polynomial. All machines can also query $A$. This proves $\Pcl^{\Modp^A,A}=\Modp^A$, with the left side understood as the union over modular oracle languages.
+
+\begin{corollary}[Hierarchy separation]\label{cor:hierarchy}
+For the separating oracles of Theorem~\ref{thm:main},
+\[
+ \DelTwo=\Pcl^{\NP^A,A}\subsetneq\SigTwo.
+\]
+\end{corollary}
+\begin{proof}
+Since $\NP^A=\UP^A$, the accepting count of an appropriate verifier is zero or one, so $\NP^A\subseteq\Modp^A$ for every prime $p$. Closure gives $\DelTwo\subseteq\Modp^A$. The target $\LA$ belongs to $\SigTwo$ but not to any of these modular classes, so it is not in $\DelTwo$. The usual inclusion $\DelTwo\subseteq\SigTwo$ relativizes. The separation does not in itself give $\Sigma_2^{\mathsf P,A}\ne\Pi_2^{\mathsf P,A}$ or an infinite hierarchy.
+\end{proof}
+
+\subsection{Multilinear extension model}
+For each input length $r$ and finite field $F$, use the unique multilinear extension of the Boolean function $A_r$,
+\begin{equation}\label{eq:multilinear}
+ \alg_{r,F}(z)=\sum_{x\in\bits^r}A(x)\prod_{j=1}^r
+ \begin{cases}z_j,&x_j=1,\\1-z_j,&x_j=0.\end{cases}
+\end{equation}
+Require polynomial-size explicit descriptions of fields, bases, and query coordinates and uniformly polynomial-time field arithmetic in those descriptions. In particular field elements are given by coordinates over the prime field; extensions may have polynomially many basis coordinates. Boolean oracle access is included by querying Boolean points. Write $\alg^{[p]}$ for access to all such fields of one fixed prime characteristic $p$, and $\alg[\mathrm{poly}]$ for access in which a polynomial-time algorithm may choose explicitly represented fields of varying characteristic. The latter includes access to polynomially many odd prime fields of polynomial magnitude. Query lengths and descriptions count toward time. The definitions concern the multilinear extension, not arbitrary higher-degree extensions.
+
+\begin{proposition}[Fixed-characteristic upper bound]\label{prop:fixed}
+For every Boolean oracle $A$ and fixed prime $p$,
+\[
+ \Pcl^{\alg^{[p]}}\subseteq\Modp^A.
+\]
+\end{proposition}
+\begin{proof}
+For a query over $F=\F_{p^k}$, each basis coordinate of \eqref{eq:multilinear} is $\sum_x A(x)w(x)\pmod p$, where $w(x)\in\{0,\ldots,p-1\}$ is computed in polynomial time by the field operations. Guess $x$, query $A(x)$, compute $w(x)$, and produce exactly $w(x)$ accepting paths if the answer is one, none otherwise. The resulting count represents the coordinate. A shifted nonzero-count test distinguishes a proposed residue from the actual residue by adding the appropriate constant number of paths modulo $p$. At most $p-1$ tests recover the coordinate. Since the number of coordinates and the query description lengths are polynomially bounded, fixed-prime adaptive closure simulates all the algebraic queries and the deterministic reduction. The argument includes characteristic two; it does not assert the reverse inclusion for access to $\F_2$ alone.
+\end{proof}
+
+\begin{proposition}[Counting through unique witnesses]\label{prop:odd}
+If $A\in\Xspace$ and $p$ is an odd prime, then
+\[
+ \Pcl^{\alg_{\F_p}}=\Modp^A.
+\]
+Under the stated varying-characteristic access model, for every $A\in\Xspace$,
+\begin{equation}\label{eq:multi}
+ \Pcl^{\alg[\mathrm{poly}]}=\Pcl^{\SharpP^A}=\Pcl^{\PP^A}\supseteq\PH^A.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix a polynomially clocked counting machine $M$. Its accepting paths can be indexed by fixed-length binary choice words $z\in\bits^{\ell(n)}$ using a deterministic polynomial-time oracle predicate $R^A(u,z)$. For a fixed branching bound, encode each choice occurrence by a fixed number of bits; unused codes, invalid transitions, and nonzero padding after halting reject. Deterministic steps do not introduce multiplicity. Thus $\sum_z R^A(u,z)$ is the exact accepting count $C_M(A,u)$, with a polynomial $\ell$.
+
+Use interface (A) of Lemma~\ref{lem:interfaces} to compile this deterministic predicate (as a machine of count zero or one), and fix its table index. Pair $u$ with $z$ by a fixed-length, efficiently decoded input representation in which the $z$ block is contiguous. For each fixed $u$, use one common scaled polynomial clock for all $z$ of length $\ell(n)$. The resulting row word $x(u,z)$ of length $r$ is literally the encoding \eqref{eq:encode} with the correct table index and scaled clock; only the $\ell(n)$ bits of the choice block vary. Its length and all other fields are independent of $z$. They are polynomially bounded for this fixed machine. The unique-witness law gives
+\[
+ \sum_{y\in\bits^r}A(x(u,z)y)=R^A(u,z).
+\]
+At the query point to $\alg_{2r,\F_p}$ set all variable $z$ coordinates and all suffix coordinates to $1/2$, with all other row coordinates equal to their fixed Boolean values. This is legitimate for odd $p$. From \eqref{eq:multilinear},
+\begin{equation}\label{eq:count-extract}
+ 2^{\ell(n)+r}\alg_{2r,\F_p}(\text{point})=C_M(A,u)\pmod p.
+\end{equation}
+No variable-index polynomial interpreter is needed: the compiled predicate, its index, and its polynomial time bound are fixed. The residue extraction decides the nonzero count, giving the reverse inclusion to Proposition~\ref{prop:fixed} for an odd prime field.
+
+The same identity gives the residues of the exact count modulo polynomially many distinct odd primes. Choose $\ell(n)+1$ such primes of polynomial magnitude (standard prime-counting bounds suffice); deterministic sieving within a polynomial range enumerates them. Their product exceeds $2^{\ell(n)}$, an upper bound on the count. The Chinese remainder theorem reconstructs the count in polynomial time. Conversely a $\SharpP^A$ oracle evaluates each weighted coordinate sum in \eqref{eq:multilinear}: for a variable characteristic, guess a pair $(x,r)$, with $x$ a Boolean input to the queried multilinear extension and $r$ encoded by exactly $\lceil\log_2 p\rceil$ bits. Accept precisely when $A(x)=1$ and $0\le r<w(x)$, where $w(x)\in\{0,\ldots,p-1\}$ is the canonical nonnegative representative of the relevant prime-field coordinate of the Lagrange weight. Thus exactly $A(x)w(x)$ paths accept for each $x$, and the count is the exact coordinate sum before taking its residue. Hence no assumption of $p$ physical instructions for a large, variable prime is necessary. The polynomial-size representation assumption supplies the efficient field arithmetic. This establishes the first equality of \eqref{eq:multi}. Exact polynomial-bit counts and threshold queries give $\Pcl^{\SharpP^A}=\Pcl^{\PP^A}$ by binary search in one direction and comparison in the other. Finally use the relativized form of Toda's theorem~\cite{Toda1991}. For the particular target one can also avoid Toda's theorem: count nonempty rows using their unambiguous $\NP^A$ verifiers and compare the count with $2^m$.
+\end{proof}
+
+\begin{corollary}[Characteristic versus field size]\label{cor:char}
+For every separating oracle of Theorem~\ref{thm:main},
+\[
+ \LA\in\left(\SigTwo\cap\Pcl^{\alg[\mathrm{poly}]}\right)
+ \setminus\bigcup_{p\ \mathrm{prime}}\Pcl^{\alg^{[p]}}.
+\]
+\end{corollary}
+\begin{proof}
+Combine Proposition~\ref{prop:fixed} with Theorem~\ref{thm:main} for the exclusion, and Proposition~\ref{prop:odd} for membership. Increasing extension-field cardinality at fixed characteristic does not remove the obstruction within the specified representation and time bounds.
+\end{proof}
+
+\subsection{Randomized access over one prime field}
+\begin{proposition}[Randomized upper bound]\label{prop:random}
+For every $A\in\Xspace$,
+\[
+ \SigTwo\subseteq\RP^{\alg_{\F_3}}.
+\]
+\end{proposition}
+\begin{proof}
+Write a language in $\SigTwo$ as $u\in L\iff\exists z\in\bits^{\ell}\ V^A(u,z)$ with $V^A\in\coNP^A$ and $\ell$ polynomially bounded. Since $\NP^A=\UP^A$ for $A\in\Xspace$ by the fixed-machine and suffix-verifier argument of Section~\ref{sec:transfer}, the complement of $V$ has an unambiguous verifier of count $c(u,z)=1-\ind{V^A(u,z)}$. (That argument uses only the $\GI$ law, not separation.)
+
+Choose a uniformly random binary matrix $M$ and independent uniformly random offset $b$, defining an \emph{affine} map $h(z)=Mz+b$ to $k$ bits over $\F_2$. Its outputs are uniform and pairwise independent on distinct inputs. Let $K$ count all words in the zero fiber, $D_h$ count the complement-verifier paths in that fiber, and $C_h$ count the true witnesses in that fiber. Explicitly,
+\[
+ K=\begin{cases}
+ 0,&Mz=b\text{ inconsistent},\\
+ 2^{\ell-\operatorname{rank}M},&\text{otherwise},
+ \end{cases}\qquad
+ D_h=\sum_{z:h(z)=0}c(u,z),\qquad C_h=K-D_h.
+\]
+Gaussian elimination computes $K\bmod3$, including the inconsistent case. $D_h$ is a $\SharpP^A$ count: guess $z$, check the affine condition, and run the complement verifier. A single shifted nonzero-count test on $D_h+(-K\bmod3)$ detects $C_h\not\equiv0\pmod3$, and by Proposition~\ref{prop:odd} it can be realized using deterministic $\F_3$ algebraic access. This tests the difference, not a presumed ternary answer from one unshifted Boolean modular query.
+
+There are no false positives when the witness set is empty. If its cardinality is $s\ge1$, choose $k=\lceil\log_2 s\rceil+1$ so $2s\le2^k<4s$, $1\le k\le\ell+1$. By pairwise independence and a union bound conditional on one chosen witness mapping to zero, the probability of exactly one witness in the fiber is at least
+\[
+ \frac{s}{2^k}-\frac{s(s-1)}{2^{2k}}\ge\frac18.
+\]
+On that event $C_h=1$ and the shifted test accepts. Try every $k$ from $1$ to $\ell+1$ and eight independent affine maps per $k$. The successful $k$ alone gives acceptance probability at least $1-(7/8)^8>1/2$ on yes inputs. The number of trials and the work per trial are polynomial. This includes $\ell=0$ and proves the one-sided randomized bound. The argument is an explicit affine isolation construction in the spirit of Valiant--Vazirani~\cite{ValiantVazirani1986}.
+\end{proof}
+
+\paragraph{Interpretation.}
+For the separating language, deterministic access at one fixed characteristic remains insufficient even when the extension degree grows, whereas varying characteristic or randomization over $\F_3$ suffices in the stated model. This is a statement about the defined multilinear access regimes. It is not a general bypass of the Aaronson--Wigderson algebrization barrier or a lower bound against all algorithms using several characteristics.
+
+\section{Conclusion}
+The construction separates unique accepting-witness structure from the power of deterministic fixed-prime modular counting at the next existential level. Its technical mechanism is a common residual cube: local singleton-preserving restrictions, persistent marker memory, independent trace capture, and zero-only thinning yield shallow representations of every accessible oracle bit while retaining an exact global empty-row predicate. The alternating functional distinguishes the latter from the bounded-depth representation of a modular count. Explicit numerical readiness and prefix-preserving diagonalization turn the finite obstruction into a single total oracle with arbitrarily late errors for every prime task.
+
+The distinction between machine-checked and analytic results is essential. The formal theorem is unconditional in the concrete numbered operational universe. The conventional theorem follows using the two analytically realized counted interfaces, with their logical composition verified. The sharper minimal-height asymptotic estimates, conventional multitape normalization, topology, and algebraic consequences are presented as analytic mathematics. The result does not determine the behavior of unrelativized complexity classes, solve the infinite-hierarchy question under $\NP=\UP$, or establish separation from simultaneous multi-prime counting. The specified unique-witness space is part of the result; it need not coincide with the space of another numbering.
+
+\appendix
+\section{Formal verification and reproducibility}\label{app:verification}
+The accompanying final verified release is the cumulative source \ttn{GlobalSingletonEncoding.lean} in the Cycle~18 Linux archive. It incorporates the earlier verified mathematical developments in their historical order. The supplied clean Linux replay reports Lean~4.36.0, architecture \texttt{x86\_64-unknown-linux-gnu}, commit \texttt{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}, 1,093 distinct named axiom reports, no errors or warnings, and no dependencies on \texttt{sorryAx} or \texttt{Classical.choice}. The source uses no explicit imports; it relies on Lean's core environment. The 28 Python suites and six separate Lean controls are additional recorded checks. The Python suites exercise independent finite reference implementations and arithmetic identities; they do not enumerate the astronomical separating oracle or certify proof terms. No new Lean execution was performed during preparation of this manuscript: the verification status here is attributed to the supplied replay, whose source, hashes and logs are included in the release.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Reported axiom dependency set & Audited declarations\\
+\midrule
+None & 63\\
+\texttt{propext} & 371\\
+\texttt{propext}, \texttt{Quot.sound} & 659\\
+\midrule
+Total & 1,093\\
+\bottomrule
+\end{tabular}
+\caption{Axiom-dependency census in the supplied G9c cumulative kernel log. Auxiliary controls are separate from this total.}\label{tab:axioms}
+\end{table}
+
+\subsection{Claims and precise witnesses}
+Table~\ref{tab:crosswalk} locates the principal theorem declarations in the exact verified source. The intermediate lemmas have the hypotheses stated in the source; the numerical hypotheses and finite Fermat interface are discharged by later theorems. A theorem count is not a count of independent scientific discoveries, nor does the use of Lean establish the correctness of an external semantic interpretation without a proof of the corresponding interface.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}r p{0.41\linewidth} X@{}}
+\toprule
+Line & Declaration & Mathematical role\\
+\midrule
+11790 & \ttn{g4d_dense_tower_switching} & Uniform finite recursion on the actual law.\\
+13235 & \ttn{g4e_dense_joint_witness} & One supported state with a strict depth/degree margin.\\
+14035 & \ttn{g6_dense_finite_mod_error} & Finite modular error on the physical residual cube.\\
+15892 & \ttn{g6c_completed_dense_error} & Actual strings, compatibility and completion.\\
+16681 & \ttn{g6d_prefix_error} & Extension from a compatible prefix with a numeric certificate.\\
+17270 & \ttn{g7_simultaneous_exists} & Simultaneous, arbitrarily late errors under readiness and admission.\\
+17776 & \ttn{g8_numeric_ready} & Universal numerical readiness, without an additional premise.\\
+18209 & \ttn{g9_prime_check_iff} & Admission exactly at ordinary primes.\\
+19115 & \ttn{g9b_concrete_prefix} & Concrete same-space prefix separation.\\
+19174 & \ttn{g9b_language_separation} & Unconditional concrete language-class theorem.\\
+19231 & \ttn{g9c_numbered_table} & Exact numbered native-table simulation.\\
+19258 & \ttn{g9c_table_witness} & Correct scaled-clock suffix count.\\
+19346 & \ttn{g9c_relation_table} & Literal deterministic copy-and-query table.\\
+19360 & \ttn{g9c_target_exists_forall} & Actual two-quantifier target.\\
+19454 & \ttn{g9c_language_transfer} & Transfer under the two counted interfaces.\\
+19465 & \ttn{g9c_prefix_transfer} & Same-space transfer with arbitrary prefix and late errors.\\
+\bottomrule
+\end{tabularx}
+\caption{Selected claims and theorem locations in the frozen G9c source. Lines refer to the SHA-256-identified source below.}\label{tab:crosswalk}
+\end{table}
+
+\subsection{Top-level theorem signatures}
+The following displays the unconditional concrete theorem statement in ASCII mathematical notation (not executable Lean syntax):
+\begin{verbatim}
+theorem g9b_language_separation :
+    exists A : G6BWord -> Bool, g7FullGI g9bUniverse A and
+      (forall L : G6BWord -> Prop, g9bNP A L <-> g9bUP A L) and
+      (forall p, g9Prime p -> not g9bTableMod A p (g9bTarget A))
+\end{verbatim}
+Here ASCII logical notation is used for readability in print; the original Unicode Lean declaration is in the source. In particular this statement does not assume a numerical profile, switching probability, Fermat check, enumeration, or supplied choice function. The standard-shaped transfer theorem \ttn{g9c_language_transfer} quantifies over a counted evaluator $\mathrm{eval}$ and has exactly the hypotheses \ttn{g9cForward eval} and \ttn{g9cWitnessRealization eval}. It concludes existence of the same type of compatible oracle, equality of the external counted NP/UP predicates, the literal two-quantifier formula, and exclusion of the target from all prime-modular predicates of that evaluator. The analytic realization of these hypotheses is Lemma~\ref{lem:interfaces}. The stronger prefix theorem is \ttn{g9c_prefix_transfer}. These signatures make the semantic boundary inspectable instead of hiding it in an informal identification of models.
+
+\subsection{Frozen artifacts and replay}
+\noindent\textbf{Verified archive:} \ttn{RS_Parallel_Cycle_18_G9c_LINUX_VERIFIED.zip}.\\
+\textbf{Archive SHA-256:}\\[-2pt]
+{\footnotesize\ttfamily c1f8fe480017a9cd6c3ebd235490f4fe2\\c4b9868dbaeaa03bba4fe4dfdca04c4\par}
+\noindent\textbf{Combined source SHA-256:}\\[-2pt]
+{\footnotesize\ttfamily 91f18558c6eea372ffa8da81a97176356\\ed3a6574f34a647a04bfb2f0951d602\par}
+\noindent\textbf{Kernel log SHA-256:}\\[-2pt]
+{\footnotesize\ttfamily 0f3382f688019c8d6cd95bf8e06d3edd3\\45a0cf653c7963ba152de7b782c08c0\par}
+
+\noindent Unpack the archive and, with official Lean~4.36.0 on PATH, run:
+\begin{verbatim}
+(cd cycle18 && python3 -B verify.py)
+sh evidence/replay_controls.sh
+\end{verbatim}
+The required success marker is \ttn{G9C_SEMANTIC_TRANSPORT_KERNEL_PASS}. The verifier checks historical bytes and frozen contracts, regenerates the cumulative source, executes the independent regression suites, and audits a fresh complete list of axiom reports. Missing Lean or a candidate-only run is not a kernel certificate. The delivered archive includes the original and repaired compiler logs and the patch removing an unused simplifier argument; the historical G9b source is unchanged. The final release package also contains the separate G10 analytic audit, which is not a new Lean module. Historical manuscripts and earlier candidate statuses in embedded archives are not the current verification claim.
+
+\subsection{Disclosure and review boundary}
+AI assistants were used in hypothesis exploration, proof structuring, Lean proof preparation, independent finite test design, and manuscript preparation. The author supplied the verified Linux replay and cumulative artifacts. The conventional multitape simulation, the interpretation in the standard polynomial hierarchy, the topological $G_\delta$ statement, the minimal-height analytic growth estimates, and the field-arithmetic and randomized corollaries are analytic arguments in this manuscript, not additional formalized standard-model or field-library theorems. The manuscript and proof development have not undergone independent human scientific peer review. In particular the priority and novelty of the proposed recursive switching contribution require specialist scrutiny.
 
 \begin{thebibliography}{99}
-
-\bibitem{AaronsonWigderson2009}
-S.~Aaronson and A.~Wigderson.
-Algebrization: A new barrier in complexity theory.
-\emph{ACM Transactions on Computation Theory}, 1(1):2:1--2:54, 2009.
-\href{https://www.scottaaronson.com/papers/alg.pdf}{PDF}.
-
-\bibitem{BakerGillSolovay1975}
-T.~Baker, J.~Gill, and R.~Solovay.
-Relativizations of the $\Pcl = ?\NP$ question.
-\emph{SIAM Journal on Computing}, 4(4):431--442, 1975.
-\href{https://epubs.siam.org/doi/10.1137/0204037}{DOI}.
-
-\bibitem{BeigelGill1992}
-R.~Beigel and J.~Gill.
-Counting classes: thresholds, parity, mods, and fewness.
-\emph{Theoretical Computer Science}, 103(1):3--23, 1992.
-
-\bibitem{ChenHuRen2026}
-L.~Chen, Y.~Hu, and H.~Ren.
-New algebrization barriers to circuit lower bounds via communication complexity of Missing-String.
-In \emph{ITCS 2026}, 2026.
-\href{https://arxiv.org/abs/2511.14038}{arXiv:2511.14038}.
-
-\bibitem{Cook2000}
-S.~Cook.
-The $\Pcl$ versus $\NP$ problem.
-Clay Mathematics Institute Millennium Prize Problem description, 2000.
-\href{https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf}{PDF}.
-
-\bibitem{GlasserWechsung2003}
-C.~Gla\ss er and G.~Wechsung.
-Relativizing function classes.
-\emph{Journal of Universal Computer Science}, 9(1):34--50, 2003.
-\href{https://lib.jucs.org/issue/4069/}{JUCS 9(1)}.
-
-\bibitem{Grochow2023}
-J.~A.~Grochow.
-Polynomial-time axioms of choice and polynomial-time cardinality.
-\emph{Theory of Computing Systems}, 67, 2023.
-\href{https://arxiv.org/abs/2301.07123}{arXiv:2301.07123}.
-
-\bibitem{Hastad1986}
-J.~H\aa stad.
-Almost optimal lower bounds for small depth circuits.
-In \emph{Proceedings of the 18th Annual ACM Symposium on Theory of Computing (STOC 1986)}, pp.~6--20, 1986.
-
-\bibitem{HiraharaNanashima2021}
-S.~Hirahara and M.~Nanashima.
-On worst-case learning in relativized Heuristica.
-In \emph{FOCS 2021}, pp.~751--758, 2021.
-\href{https://eccc.weizmann.ac.il/report/2021/161/download}{ECCC TR21-161}.
-
-\bibitem{RazborovRudich1997}
-A.~A.~Razborov and S.~Rudich.
-Natural proofs.
-\emph{Journal of Computer and System Sciences}, 55(1):24--35, 1997.
-\href{https://mit6875.github.io/PAPERS/natural_proofs.pdf}{PDF}.
-
-\bibitem{Toda1991}
-S.~Toda.
-$\PP$ is as hard as the polynomial-time hierarchy.
-\emph{SIAM Journal on Computing}, 20(5):865--877, 1991.
-
-\bibitem{ValiantVazirani1986}
-L.~G.~Valiant and V.~V.~Vazirani.
-$\NP$ is as easy as detecting unique solutions.
-\emph{Theoretical Computer Science}, 47(1):85--93, 1986.
-
+\small
+\bibitem{AaronsonWigderson2009} S.~Aaronson and A.~Wigderson. Algebrization: A new barrier in complexity theory. \emph{ACM Transactions on Computation Theory}, 1(1):2:1--2:54, 2009. \href{https://www.scottaaronson.com/papers/alg.pdf}{Paper}.
+\bibitem{BakerGillSolovay1975} T.~Baker, J.~Gill, and R.~Solovay. Relativizations of the $\Pcl=?\NP$ question. \emph{SIAM Journal on Computing}, 4(4):431--442, 1975. \href{https://doi.org/10.1137/0204037}{DOI}.
+\bibitem{BeigelGill1992} R.~Beigel and J.~Gill. Counting classes: thresholds, parity, mods, and fewness. \emph{Theoretical Computer Science}, 103(1):3--23, 1992. \href{https://doi.org/10.1016/0304-3975(92)90084-S}{DOI}.
+\bibitem{ChenHuRen2026} L.~Chen, Y.~Hu, and H.~Ren. New algebrization barriers to circuit lower bounds via communication complexity of Missing-String. In \emph{ITCS 2026}, 2026. \href{https://arxiv.org/abs/2511.14038}{arXiv:2511.14038}.
+\bibitem{Cook2000} S.~Cook. The $\Pcl$ versus $\NP$ problem. Clay Mathematics Institute Millennium Prize Problem description, 2000. \href{https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf}{Description}.
+\bibitem{GlasserWechsung2003} C.~Gla\ss er and G.~Wechsung. Relativizing function classes. \emph{Journal of Universal Computer Science}, 9(1):34--50, 2003. \href{https://doi.org/10.3217/jucs-009-01-0034}{DOI}.
+\bibitem{Grochow2023} J.~A.~Grochow. Polynomial-time axioms of choice and polynomial-time cardinality. \emph{Theory of Computing Systems}, 67:627--669, 2023. \href{https://doi.org/10.1007/s00224-023-10118-y}{DOI}; \href{https://arxiv.org/abs/2301.07123}{arXiv:2301.07123}.
+\bibitem{Hastad1986} J.~H\aa stad. Almost optimal lower bounds for small depth circuits. In \emph{Proceedings of the 18th Annual ACM Symposium on Theory of Computing (STOC)}, pp.~6--20, 1986.
+\bibitem{HiraharaNanashima2021} S.~Hirahara and M.~Nanashima. On worst-case learning in relativized Heuristica. In \emph{FOCS 2021}, pp.~751--758, 2021. \href{https://eccc.weizmann.ac.il/report/2021/161/}{ECCC TR21-161}.
+\bibitem{Toda1991} S.~Toda. $\PP$ is as hard as the polynomial-time hierarchy. \emph{SIAM Journal on Computing}, 20(5):865--877, 1991.
+\bibitem{ValiantVazirani1986} L.~G.~Valiant and V.~V.~Vazirani. $\NP$ is as easy as detecting unique solutions. \emph{Theoretical Computer Science}, 47(1):85--93, 1986.
 \end{thebibliography}
-
 \end{document}
