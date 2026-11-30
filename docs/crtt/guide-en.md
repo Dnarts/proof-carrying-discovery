@@ -2,10 +2,6 @@ Contract-Relative Transformation Theory
 
 # How to *change methods* during a search
 
-[Original interactive HTML file](../../papers/contract-relative-transformation/v1.0-rc4/crtt-en.html) (download it from GitHub and open it in a browser) · [Русский](guide-ru.md)
-
-The static guide below preserves the numerical examples; the HTML file includes the budget slider.
-
 While preserving proved guarantees: correct results, the ability to finish the work, and a record of the steps already taken.
 
 Based on the preprint From Certified Discovery to Meta-Policy Closure  
