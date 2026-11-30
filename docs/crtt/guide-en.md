@@ -317,7 +317,9 @@ Final balances of 99 and 93 are therefore valid. The accounts reconcile in both 
 
 For the root controller, Φ is the amount already debited plus the exact modeled bill for finishing with the current controller. Every connected finite history satisfies:
 
-Φ<sub>end</sub> + G = Φ<sub>start</sub> + OG is the net gain from accepted replacements; O is the cost of rejected attempts and external evidence.
+Φ<sub>end</sub> + G = Φ<sub>start</sub> + O
+
+G is the net gain from accepted replacements; O is the cost of rejected attempts and external evidence.
 
 The total cost is lower than immediately finishing with the original controller exactly when G \> O. In the first scenario, 7 + 1 − 4 = 4; in the second, 7 + 3 − 0 = 10.
 
@@ -337,11 +339,11 @@ Accepting a meta-upgrade requires a proof that it reduces the all-in bill relati
 
 The final protocol is specific: run a **finite list** of meta-upgrade plans, interpret the last installed tree once, then finish the main search using the funded reserve. The theorem applies to fixed finite tasks, a fixed evidence provider and well-typed proposals.
 
-- **The search is exhausted**The queue of remaining jobs is empty. The initial continuation must be funded.
-- **The results are complete**A canonical morphism belongs to the result if and only if it belongs to the reference list `discoverAll(S,T)`. List order and multiplicity need not match.
-- **Impossibility is characterized exactly**An empty final list is equivalent to the absence of a morphism in the specified transfer class. This does not establish the impossibility of every other method.
-- **Resources are accounted for**The sum of the available balance and accumulated modeled debits is conserved.
-- **History is preserved**Admissible transitions preserve the specified relations between certificates, receipts and logs. The guarantee concerns the formal state history.
+- **The search is exhausted**. The queue of remaining jobs is empty. The initial continuation must be funded.
+- **The results are complete**. A canonical morphism belongs to the result if and only if it belongs to the reference list `discoverAll(S,T)`. List order and multiplicity need not match.
+- **Impossibility is characterized exactly**. An empty final list is equivalent to the absence of a morphism in the specified transfer class. This does not establish the impossibility of every other method.
+- **Resources are accounted for**. The sum of the available balance and accumulated modeled debits is conserved.
+- **History is preserved**. Admissible transitions preserve the specified relations between certificates, receipts and logs. The guarantee concerns the formal state history.
 
 ### The same depth example: three different bills
 
